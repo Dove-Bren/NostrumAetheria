@@ -333,7 +333,7 @@ public class ItemAetherLens extends Item implements ILoreTagged, IAetherInfuserL
 		for (LivingEntity ent : Entities.GetEntities(world, (e) -> {
 			return e.isAlive()
 					&& (e instanceof Player 
-							|| (e instanceof ITameableEntity && ((ITameableEntity) e).getOwner() != null)
+							|| (e instanceof ITameableEntity && ((ITameableEntity) e).getPetOwner() != null)
 							|| (e instanceof TamableAnimal) && ((TamableAnimal) e).getOwnerUUID() != null)
 					&& e.distanceToSqr(center.getX() + .5, center.getY() + .5, center.getZ() + .5) < MAX_DIST_SQ
 					&& e.getHealth() < e.getMaxHealth();
