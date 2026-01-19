@@ -1,7 +1,7 @@
 package com.smanzana.nostrumaetheria.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import com.smanzana.nostrumaetheria.tiles.LensHolderBlockEntity;
 import com.smanzana.nostrummagica.client.render.tile.BlockEntityRendererBase;
 import com.smanzana.nostrummagica.util.RenderFuncs;
@@ -30,7 +30,7 @@ public class LensHolderBlockEntityRenderer extends BlockEntityRendererBase<LensH
 		
 		matrixStackIn.pushPose();
 		matrixStackIn.translate(.5f, .35f, .5f);
-		matrixStackIn.mulPose(Vector3f.YP.rotationDegrees(rot));
+		matrixStackIn.mulPose(Axis.YP.rotationDegrees(rot));
 		
 		matrixStackIn.scale(scale, scale, scale);
 		

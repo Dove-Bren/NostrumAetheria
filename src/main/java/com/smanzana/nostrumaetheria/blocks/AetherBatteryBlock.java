@@ -81,7 +81,7 @@ public class AetherBatteryBlock extends BaseEntityBlock implements ILoreTagged {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Battery);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Battery.get());
 	}
 	
 	public boolean triggerEvent(BlockState state, Level worldIn, BlockPos pos, int id, int param) {

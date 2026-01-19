@@ -66,7 +66,7 @@ public class EnhancedAetherRelay extends AetherRelay {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.EnhancedRelay);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.EnhancedRelay.get());
 	}
 	
 	@Override

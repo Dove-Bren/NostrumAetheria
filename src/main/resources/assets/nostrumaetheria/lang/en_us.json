@@ -77,7 +77,7 @@
 	"info.relay.already_linked": "These relays are already linked",
 	"info.relay.too_far": "The stored location is too far away",
 
-    "itemGroup.nostrumaetheria": "Nostrum Aetheria",
+    "item_group.nostrumaetheria": "Nostrum Aetheria",
 
     "entity.nostrumaetheria.aether_battery_cart.name": "Aether Cart",
 

@@ -43,7 +43,7 @@ public class AetherBatteryMinecartItem extends Item {
 			return InteractionResult.FAIL;
 		} else {
 			if(!world.isClientSide()) {
-				Minecart entityminecart = new EntityAetherBatteryMinecart(AetheriaEntityTypes.batteryCart, world);
+				Minecart entityminecart = new EntityAetherBatteryMinecart(AetheriaEntityTypes.batteryCart.get(), world);
 				entityminecart.setPos(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
 
 				if(stack.hasCustomHoverName()) {

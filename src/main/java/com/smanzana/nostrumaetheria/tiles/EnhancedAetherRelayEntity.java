@@ -17,7 +17,7 @@ public class EnhancedAetherRelayEntity extends AetherRelayEntity {
 		}
 		
 		public EnhancedAetherRelayEntity(BlockPos pos, BlockState state, Direction facing) {
-			super(AetheriaTileEntities.EnhancedRelay, pos, state, facing, RelayMode.INOUT);
+			super(AetheriaTileEntities.EnhancedRelay.get(), pos, state, facing, RelayMode.INOUT);
 			this.handler.setMaxAether(AETHER_BUFFER_AMT);
 			this.handler.setShouldPropagate(true);
 			handler.enableSide(getSide().getOpposite(), false);

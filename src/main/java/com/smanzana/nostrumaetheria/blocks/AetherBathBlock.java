@@ -1,7 +1,5 @@
 package com.smanzana.nostrumaetheria.blocks;
 
-import java.util.Random;
-
 import javax.annotation.Nonnull;
 
 import com.smanzana.nostrumaetheria.tiles.AetherBathTileEntity;
@@ -13,6 +11,7 @@ import com.smanzana.nostrummagica.tile.TickableBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -65,7 +64,7 @@ public class AetherBathBlock extends BaseEntityBlock implements ILoreTagged {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Bath);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Bath.get());
 	}
 	
 	@Override
@@ -135,7 +134,7 @@ public class AetherBathBlock extends BaseEntityBlock implements ILoreTagged {
 	
 	@OnlyIn(Dist.CLIENT)
 	@Override
-	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, Random rand) {
+	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, RandomSource rand) {
 		super.animateTick(stateIn, worldIn, pos, rand);
 		
 		BlockEntity te = worldIn.getBlockEntity(pos);

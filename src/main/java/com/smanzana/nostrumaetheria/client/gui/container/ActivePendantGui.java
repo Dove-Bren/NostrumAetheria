@@ -30,7 +30,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ActivePendantGui {
 	
-	private static final ResourceLocation TEXT= new ResourceLocation(NostrumAetheria.MODID + ":textures/gui/container/active_pendant_gui.png");
+	private static final ResourceLocation TEXT= ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "textures/gui/container/active_pendant_gui.png");
 	private static final int GUI_TEXT_WIDTH = 176;
 	private static final int GUI_TEXT_HEIGHT = 175;
 	private static final int GUI_PENDANT_INV_HOFFSET = 81;
@@ -49,7 +49,7 @@ public class ActivePendantGui {
 		protected boolean valid = true;
 		
 		public ActivePendantContainer(int windowId, Inventory playerInv, ItemStack pendant) {
-			super(AetheriaContainers.ActivePendant, windowId);
+			super(AetheriaContainers.ActivePendant.get(), windowId);
 			this.pendant = pendant;
 			// Preemptively make sure an ID has been generated
 			ActivePendant.lyonGetID(pendant);
@@ -111,7 +111,7 @@ public class ActivePendantGui {
 			final int slot = buffer.readVarInt();
 			ItemStack stack = playerInv.getItem(slot);
 			if (stack.isEmpty() || !(stack.getItem() instanceof ActivePendant)) {
-				stack = new ItemStack(AetheriaItems.activePendant);
+				stack = new ItemStack(AetheriaItems.activePendant.get());
 			}
 			return new ActivePendantContainer(windowId, playerInv, stack);
 		}
@@ -120,7 +120,7 @@ public class ActivePendantGui {
 			return ContainerUtil.MakeProvider(ID, (windowId, playerInv, player) -> {
 				ItemStack stack = playerInv.getItem(slot);
 				if (stack.isEmpty() || !(stack.getItem() instanceof ActivePendant)) {
-					stack = new ItemStack(AetheriaItems.activePendant);
+					stack = new ItemStack(AetheriaItems.activePendant.get());
 				}
 				return new ActivePendantContainer(windowId, playerInv, stack);
 			}, (buffer) -> {

@@ -26,7 +26,7 @@ public class InfiniteAetherBlock extends BaseEntityBlock {
 		super(Block.Properties.of(Material.STONE)
 				.strength(3.0f, 10.0f)
 				.sound(SoundType.STONE)
-				.noDrops()
+				.noLootTable()
 				);
 	}
 	
@@ -58,7 +58,7 @@ public class InfiniteAetherBlock extends BaseEntityBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.InfiniteBlock);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.InfiniteBlock.get());
 	}
 	
 	public boolean triggerEvent(BlockState state, Level worldIn, BlockPos pos, int id, int param) {

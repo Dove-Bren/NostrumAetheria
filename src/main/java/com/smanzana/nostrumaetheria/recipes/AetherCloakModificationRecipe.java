@@ -7,13 +7,15 @@ import com.google.gson.JsonParseException;
 import com.smanzana.nostrumaetheria.integration.curios.items.AetherCloakItem;
 import com.smanzana.nostrumaetheria.integration.curios.items.AetheriaCurios;
 
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
-import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
 
 public abstract class AetherCloakModificationRecipe extends ShapelessRecipe {
 	
@@ -22,19 +24,19 @@ public abstract class AetherCloakModificationRecipe extends ShapelessRecipe {
 		public @Nonnull ItemStack transform(@Nonnull ItemStack cloak, NonNullList<ItemStack> extras);
 	}
 
-	private final NonNullList<Ingredient> ingredients;
-	private final TransformFuncs func;
-	private @Nullable final String group;
-	private final @Nonnull ItemStack displayStack;
+	protected final NonNullList<Ingredient> ingredients;
+	protected final TransformFuncs func;
+	protected @Nullable final String group;
+	protected final @Nonnull ItemStack displayStack;
 	
-	public AetherCloakModificationRecipe(ResourceLocation id, String group, @Nonnull ItemStack displayStack, NonNullList<Ingredient> ingredients, TransformFuncs func) {
-		super(id, group, displayStack /* TODO this ok? ItemStack.EMPTY*/, ingredients);
+	public AetherCloakModificationRecipe(ResourceLocation id, String group, CraftingBookCategory category, @Nonnull ItemStack displayStack, NonNullList<Ingredient> ingredients, TransformFuncs func) {
+		super(id, group, category, displayStack /* TODO this ok? ItemStack.EMPTY*/, ingredients);
 		
 		if (ingredients == null || ingredients.isEmpty()) {
 			throw new JsonParseException("ingredients items must be provided and contain at least an Aether Cloak");
 		}
 		
-		final ItemStack cloak = new ItemStack(AetheriaCurios.aetherCloak);
+		final ItemStack cloak = new ItemStack(AetheriaCurios.aetherCloak.get());
 		boolean found = false;
 		for (Ingredient ing : ingredients) {
 			if (ing.test(cloak)) {
@@ -80,7 +82,7 @@ public abstract class AetherCloakModificationRecipe extends ShapelessRecipe {
 	}
 	
 	@Override
-	public ItemStack assemble(CraftingContainer inv) {
+	public ItemStack assemble(CraftingContainer inv, RegistryAccess access) {
 		@Nonnull ItemStack result = ItemStack.EMPTY;
 		@Nonnull ItemStack cloak = findAetherCloak(inv);
 		
@@ -108,7 +110,7 @@ public abstract class AetherCloakModificationRecipe extends ShapelessRecipe {
 	}
 
 	@Override
-	public ItemStack getResultItem() {
+	public ItemStack getResultItem(RegistryAccess access) {
 		return displayStack;
 	}
 

@@ -20,7 +20,7 @@ public class AetherBatteryEntity extends NativeAetherTickingTileEntity {
 	private Size size;
 	
 	public AetherBatteryEntity(BlockPos pos, BlockState state, Size size) {
-		super(AetheriaTileEntities.Battery, pos, state, 0, size.capacity);
+		super(AetheriaTileEntities.Battery.get(), pos, state, 0, size.capacity);
 		this.size = size;
 		this.setAutoSync(5);
 	}

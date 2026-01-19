@@ -33,7 +33,7 @@ public class AetherBathTileEntity extends NativeAetherTickingTileEntity implemen
 	}
 	
 	public AetherBathTileEntity(BlockPos pos, BlockState state) {
-		this(AetheriaTileEntities.Bath, pos, state, 0, 250);
+		this(AetheriaTileEntities.Bath.get(), pos, state, 0, 250);
 	}
 	
 	public @Nonnull ItemStack getItem() {

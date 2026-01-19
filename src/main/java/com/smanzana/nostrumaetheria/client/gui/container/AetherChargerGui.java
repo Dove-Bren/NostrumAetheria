@@ -14,20 +14,19 @@ import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.Inventories;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class AetherChargerGui {
 	
-	private static final ResourceLocation TEXT= new ResourceLocation(NostrumAetheria.MODID + ":textures/gui/container/aether_charger.png");
+	private static final ResourceLocation TEXT= ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "textures/gui/container/aether_charger.png");
 	private static final int GUI_TEXT_WIDTH = 176;
 	private static final int GUI_TEXT_HEIGHT = 132;
 	private static final int GUI_TOP_INV_HOFFSET = 80;
@@ -53,7 +52,7 @@ public class AetherChargerGui {
 		protected AetherChargerBlockEntity chest;
 		
 		public AetherChargerContainer(int windowId, Inventory playerInv, AetherChargerBlockEntity chest) {
-			super(AetheriaContainers.Charger, windowId, chest);
+			super(AetheriaContainers.Charger.get(), windowId, chest);
 			this.chest = chest;
 						
 			// Construct player inventory
@@ -187,7 +186,7 @@ public class AetherChargerGui {
 			if (chargerHandler != null) {
 				if (mouseX >= horizontalMargin + GUI_TOP_BAR_HOFFSET && mouseX <= horizontalMargin + GUI_TOP_BAR_HOFFSET + GUI_TOP_BAR_WIDTH
 						&& mouseY >= verticalMargin + GUI_TOP_BAR_VOFFSET && mouseY <= verticalMargin + GUI_TOP_BAR_VOFFSET + GUI_TOP_BAR_HEIGHT) {
-					renderTooltip(matrixStackIn, new TextComponent(String.format("%.2f / %.2f", chargerHandler.getAether(null) * .01f, chargerHandler.getMaxAether(null) * .01f)),
+					renderTooltip(matrixStackIn, Component.literal(String.format("%.2f / %.2f", chargerHandler.getAether(null) * .01f, chargerHandler.getMaxAether(null) * .01f)),
 							mouseX - horizontalMargin, mouseY - verticalMargin);
 				}
 			}
@@ -197,7 +196,7 @@ public class AetherChargerGui {
 			if (maxAether > 0) {
 				if (mouseX >= horizontalMargin + GUI_BOTTOM_BAR_HOFFSET && mouseX <= horizontalMargin + GUI_BOTTOM_BAR_HOFFSET + GUI_BOTTOM_BAR_WIDTH
 						&& mouseY >= verticalMargin + GUI_BOTTOM_BAR_VOFFSET && mouseY <= verticalMargin + GUI_BOTTOM_BAR_VOFFSET + GUI_BOTTOM_BAR_HEIGHT) {
-					renderTooltip(matrixStackIn, new TextComponent(String.format("%.2f / %.2f", aether * .01f, maxAether * .01f)),
+					renderTooltip(matrixStackIn, Component.literal(String.format("%.2f / %.2f", aether * .01f, maxAether * .01f)),
 							mouseX - horizontalMargin, mouseY - verticalMargin);
 				}
 			}

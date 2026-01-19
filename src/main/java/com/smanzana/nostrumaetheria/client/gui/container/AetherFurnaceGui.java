@@ -14,22 +14,21 @@ import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.Inventories;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class AetherFurnaceGui {
 	
-	private static final ResourceLocation TEXT_SMALL = new ResourceLocation(NostrumAetheria.MODID + ":textures/gui/container/aether_furnace_small.png");
-	private static final ResourceLocation TEXT_MEDIUM = new ResourceLocation(NostrumAetheria.MODID + ":textures/gui/container/aether_furnace_medium.png");
-	private static final ResourceLocation TEXT_LARGE = new ResourceLocation(NostrumAetheria.MODID + ":textures/gui/container/aether_furnace_large.png");
+	private static final ResourceLocation TEXT_SMALL = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "textures/gui/container/aether_furnace_small.png");
+	private static final ResourceLocation TEXT_MEDIUM = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "textures/gui/container/aether_furnace_medium.png");
+	private static final ResourceLocation TEXT_LARGE = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "textures/gui/container/aether_furnace_large.png");
 	private static final int GUI_TEXT_WIDTH = 176;
 	private static final int GUI_TEXT_HEIGHT = 132;
 	private static final int GUI_TOP_INV_HOFFSET = 62;
@@ -54,7 +53,7 @@ public class AetherFurnaceGui {
 		protected AetherFurnaceBlockEntity chest;
 		
 		public AetherFurnaceContainer(int windowId, Inventory playerInv, AetherFurnaceBlockEntity chest) {
-			super(AetheriaContainers.Furnace, windowId, chest);
+			super(AetheriaContainers.Furnace.get(), windowId, chest);
 			this.chest = chest;
 						
 			// Construct player inventory
@@ -212,7 +211,7 @@ public class AetherFurnaceGui {
 			if (furnaceHandler != null) {
 				if (mouseX >= horizontalMargin + GUI_TOP_BAR_HOFFSET && mouseX <= horizontalMargin + GUI_TOP_BAR_HOFFSET + GUI_TOP_BAR_WIDTH
 						&& mouseY >= verticalMargin + GUI_TOP_BAR_VOFFSET && mouseY <= verticalMargin + GUI_TOP_BAR_VOFFSET + GUI_TOP_BAR_HEIGHT) {
-					renderTooltip(matrixStackIn, new TextComponent(String.format("%.2f / %.2f", furnaceHandler.getAether(null) * .01f, furnaceHandler.getMaxAether(null) * .01f)),
+					renderTooltip(matrixStackIn, Component.literal(String.format("%.2f / %.2f", furnaceHandler.getAether(null) * .01f, furnaceHandler.getMaxAether(null) * .01f)),
 							mouseX - horizontalMargin, mouseY - verticalMargin);
 				}
 			}

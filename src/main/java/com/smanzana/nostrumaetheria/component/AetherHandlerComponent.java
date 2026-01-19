@@ -20,7 +20,7 @@ import com.smanzana.nostrumaetheria.api.component.IAetherHandlerComponent;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceKey;
@@ -472,7 +472,7 @@ public class AetherHandlerComponent implements IAetherHandlerComponent {
 		configFromByte(sideConnections, compound.getByte(NBT_SIDE_CONFIG));
 		inoutConfigFromByte(this, compound.getByte(NBT_INOUTBOUND_CONFIG));
 		if (compound.contains(NBT_DIM) && compound.contains(NBT_POS)) {
-			this.dimension = ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(compound.getString(NBT_DIM)));
+			this.dimension = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(compound.getString(NBT_DIM)));
 		}
 		
 		fixAether();

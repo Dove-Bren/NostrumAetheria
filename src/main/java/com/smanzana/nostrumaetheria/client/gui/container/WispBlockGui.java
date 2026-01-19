@@ -18,7 +18,6 @@ import com.smanzana.nostrummagica.util.RenderFuncs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -29,7 +28,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class WispBlockGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumAetheria.MODID + ":textures/gui/container/wisp_block.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "textures/gui/container/wisp_block.png");
 
 	private static final int GUI_WIDTH = 176;
 	private static final int GUI_HEIGHT = 175;
@@ -66,7 +65,7 @@ public class WispBlockGui {
 		protected Slot reagentSlot;
 		
 		public WispBlockContainer(int windowId, Inventory playerInv, WispBlockTileEntity table) {
-			super(AetheriaContainers.WispBlock, windowId, table);
+			super(AetheriaContainers.WispBlock.get(), windowId, table);
 			this.player = playerInv.player;
 			this.pos = table.getBlockPos();
 			this.table = table;
@@ -358,7 +357,7 @@ public class WispBlockGui {
 					&& mouseX <= horizontalMargin + PROGRESS_GUI_HOFFSET + PROGRESS_WIDTH
 					&& mouseY >= verticalMargin + PROGRESS_GUI_VOFFSET
 					&& mouseY <= verticalMargin + PROGRESS_GUI_VOFFSET + PROGRESS_HEIGHT) {
-				this.renderTooltip(matrixStackIn, new TextComponent(((int) (container.table.getPartialReagent() * 100.0)) + "%"), mouseX - horizontalMargin, mouseY - verticalMargin);
+				this.renderTooltip(matrixStackIn, Component.literal(((int) (container.table.getPartialReagent() * 100.0)) + "%"), mouseX - horizontalMargin, mouseY - verticalMargin);
 			}
 		}
 		

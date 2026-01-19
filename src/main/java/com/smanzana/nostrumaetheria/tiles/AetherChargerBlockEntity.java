@@ -21,7 +21,7 @@ public class AetherChargerBlockEntity extends AetherBathTileEntity implements IA
 	private int clientAetherMaxDisplay; // Client-only.
 	
 	public AetherChargerBlockEntity(BlockPos pos, BlockState state) {
-		super(AetheriaTileEntities.Charger, pos, state, 0, 500);
+		super(AetheriaTileEntities.Charger.get(), pos, state, 0, 500);
 	}
 	
 	@Override
@@ -78,7 +78,7 @@ public class AetherChargerBlockEntity extends AetherBathTileEntity implements IA
 		if (!level.isClientSide && this.ticksExisted % 5 == 0) {
 			if (aetherTick != on) {
 				BlockState state = level.getBlockState(worldPosition);
-				level.setBlockAndUpdate(worldPosition, AetheriaBlocks.charger.defaultBlockState().setValue(AetherChargerBlock.ON, aetherTick).setValue(AetherChargerBlock.FACING, state.getValue(AetherChargerBlock.FACING)));
+				level.setBlockAndUpdate(worldPosition, AetheriaBlocks.charger.get().defaultBlockState().setValue(AetherChargerBlock.ON, aetherTick).setValue(AetherChargerBlock.FACING, state.getValue(AetherChargerBlock.FACING)));
 			}
 			
 			on = aetherTick;

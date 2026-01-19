@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class InfiniteAetherBlockEntity extends NativeAetherTickingTileEntity {
 
 	public InfiniteAetherBlockEntity(BlockPos pos, BlockState state) {
-		super(AetheriaTileEntities.InfiniteBlock, pos, state, 0, 10000);
+		super(AetheriaTileEntities.InfiniteBlock.get(), pos, state, 0, 10000);
 		this.setAutoSync(5);
 		this.handler.configureInOut(false, true);
 	}

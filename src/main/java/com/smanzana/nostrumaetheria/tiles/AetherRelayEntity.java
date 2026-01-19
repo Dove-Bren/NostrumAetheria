@@ -15,7 +15,6 @@ import com.smanzana.nostrummagica.client.particles.NostrumParticles.SpawnParams;
 import com.smanzana.nostrummagica.util.TargetLocation;
 import com.smanzana.nostrummagica.util.TileEntities;
 
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -23,7 +22,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
-import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -53,7 +52,7 @@ public class AetherRelayEntity extends NativeAetherTickingTileEntity {
 		}
 		
 		public AetherRelayEntity(BlockPos pos, BlockState state, Direction facing, RelayMode mode) {
-			this(AetheriaTileEntities.Relay, pos, state, facing, mode);
+			this(AetheriaTileEntities.Relay.get(), pos, state, facing, mode);
 		}
 		
 		protected AetherRelayEntity(BlockEntityType<? extends AetherRelayEntity> type, BlockPos pos, BlockState state, Direction facing, RelayMode mode) {
@@ -80,7 +79,7 @@ public class AetherRelayEntity extends NativeAetherTickingTileEntity {
 //				}
 			} else if (!this.canLinkTo(pos)) {
 				if (player != null) {
-					player.sendMessage(new TranslatableComponent("info.relay.too_far"), Util.NIL_UUID);
+					player.sendSystemMessage(Component.translatable("info.relay.too_far"));
 				}
 			} else {
 				links.add(pos);

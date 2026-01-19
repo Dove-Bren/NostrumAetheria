@@ -4,35 +4,19 @@ import com.smanzana.nostrumaetheria.NostrumAetheria;
 
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.ObjectHolder;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
-@Mod.EventBusSubscriber(modid = NostrumAetheria.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-@ObjectHolder(NostrumAetheria.MODID)
 public class AetheriaContainers {
+	
+	public static final DeferredRegister<MenuType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.MENU_TYPES, NostrumAetheria.MODID);
 
-	@ObjectHolder(ActivePendantGui.ActivePendantContainer.ID) public static MenuType<ActivePendantGui.ActivePendantContainer> ActivePendant;
-	@ObjectHolder(AetherBoilerGui.AetherBoilerContainer.ID) public static MenuType<AetherBoilerGui.AetherBoilerContainer> Boiler;
-	@ObjectHolder(AetherChargerGui.AetherChargerContainer.ID) public static MenuType<AetherChargerGui.AetherChargerContainer> Charger;
-	@ObjectHolder(AetherFurnaceGui.AetherFurnaceContainer.ID) public static MenuType<AetherFurnaceGui.AetherFurnaceContainer> Furnace;
-	@ObjectHolder(AetherRepairerGui.AetherRepairerContainer.ID) public static MenuType<AetherRepairerGui.AetherRepairerContainer> Repairer;
-	@ObjectHolder(AetherUnravelerGui.AetherUnravelerContainer.ID) public static MenuType<AetherUnravelerGui.AetherUnravelerContainer> Unraveler;
-	@ObjectHolder(WispBlockGui.WispBlockContainer.ID) public static MenuType<WispBlockGui.WispBlockContainer> WispBlock;
-	
-	
-	@SubscribeEvent
-	public static void registerContainers(final RegistryEvent.Register<MenuType<?>> event) {
-		final IForgeRegistry<MenuType<?>> registry = event.getRegistry();
-		
-		registry.register(IForgeMenuType.create(ActivePendantGui.ActivePendantContainer::FromNetwork).setRegistryName(ActivePendantGui.ActivePendantContainer.ID));
-		registry.register(IForgeMenuType.create(AetherBoilerGui.AetherBoilerContainer::FromNetwork).setRegistryName(AetherBoilerGui.AetherBoilerContainer.ID));
-		registry.register(IForgeMenuType.create(AetherChargerGui.AetherChargerContainer::FromNetwork).setRegistryName(AetherChargerGui.AetherChargerContainer.ID));
-		registry.register(IForgeMenuType.create(AetherFurnaceGui.AetherFurnaceContainer::FromNetwork).setRegistryName(AetherFurnaceGui.AetherFurnaceContainer.ID));
-		registry.register(IForgeMenuType.create(AetherRepairerGui.AetherRepairerContainer::FromNetwork).setRegistryName(AetherRepairerGui.AetherRepairerContainer.ID));
-		registry.register(IForgeMenuType.create(AetherUnravelerGui.AetherUnravelerContainer::FromNetwork).setRegistryName(AetherUnravelerGui.AetherUnravelerContainer.ID));
-		registry.register(IForgeMenuType.create(WispBlockGui.WispBlockContainer::FromNetwork).setRegistryName(WispBlockGui.WispBlockContainer.ID));
-	}
+	public static final RegistryObject<MenuType<ActivePendantGui.ActivePendantContainer>> ActivePendant = REGISTRY.register(ActivePendantGui.ActivePendantContainer.ID, () -> IForgeMenuType.create(ActivePendantGui.ActivePendantContainer::FromNetwork));
+	public static final RegistryObject<MenuType<AetherBoilerGui.AetherBoilerContainer>> Boiler = REGISTRY.register(AetherBoilerGui.AetherBoilerContainer.ID, () -> IForgeMenuType.create(AetherBoilerGui.AetherBoilerContainer::FromNetwork));
+	public static final RegistryObject<MenuType<AetherChargerGui.AetherChargerContainer>> Charger = REGISTRY.register(AetherChargerGui.AetherChargerContainer.ID, () -> IForgeMenuType.create(AetherChargerGui.AetherChargerContainer::FromNetwork));
+	public static final RegistryObject<MenuType<AetherFurnaceGui.AetherFurnaceContainer>> Furnace = REGISTRY.register(AetherFurnaceGui.AetherFurnaceContainer.ID, () -> IForgeMenuType.create(AetherFurnaceGui.AetherFurnaceContainer::FromNetwork));
+	public static final RegistryObject<MenuType<AetherRepairerGui.AetherRepairerContainer>> Repairer = REGISTRY.register(AetherRepairerGui.AetherRepairerContainer.ID, () -> IForgeMenuType.create(AetherRepairerGui.AetherRepairerContainer::FromNetwork));
+	public static final RegistryObject<MenuType<AetherUnravelerGui.AetherUnravelerContainer>> Unraveler = REGISTRY.register(AetherUnravelerGui.AetherUnravelerContainer.ID, () -> IForgeMenuType.create(AetherUnravelerGui.AetherUnravelerContainer::FromNetwork));
+	public static final RegistryObject<MenuType<WispBlockGui.WispBlockContainer>> WispBlock = REGISTRY.register(WispBlockGui.WispBlockContainer.ID, () -> IForgeMenuType.create(WispBlockGui.WispBlockContainer::FromNetwork));
 }

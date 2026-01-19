@@ -50,7 +50,7 @@ public class WispBlockTileEntity extends AetherTickingTileEntity implements IAut
 	private int ticksExisted;
 	
 	public WispBlockTileEntity(BlockPos pos, BlockState state) {
-		super(AetheriaTileEntities.WispBlockEnt, pos, state, 0, MAX_AETHER);
+		super(AetheriaTileEntities.WispBlockEnt.get(), pos, state, 0, MAX_AETHER);
 		scroll = ItemStack.EMPTY;
 		reagent = ItemStack.EMPTY;
 		reagentPartial = 0f;
@@ -143,7 +143,7 @@ public class WispBlockTileEntity extends AetherTickingTileEntity implements IAut
 		} while (!level.isEmptyBlock(spawnPos) && attempts-- >= 0);
 		
 		if (level.isEmptyBlock(spawnPos)) {
-			WispEntity wisp = new SentinelWispEntity(AetheriaEntityTypes.sentinelWisp, this.level, this.worldPosition);
+			WispEntity wisp = new SentinelWispEntity(AetheriaEntityTypes.sentinelWisp.get(), this.level, this.worldPosition);
 			wisp.setPos(spawnPos.getX() + .5, spawnPos.getY(), spawnPos.getZ() + .5);
 			this.wisps.add(wisp);
 			this.level.addFreshEntity(wisp);

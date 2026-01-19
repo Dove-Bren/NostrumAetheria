@@ -2,7 +2,7 @@ package com.smanzana.nostrumaetheria.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import com.smanzana.nostrumaetheria.tiles.AetherBathTileEntity;
 import com.smanzana.nostrummagica.client.render.tile.BlockEntityRendererBase;
 import com.smanzana.nostrummagica.util.RenderFuncs;
@@ -21,7 +21,7 @@ public class AetherBathRenderer extends BlockEntityRendererBase<AetherBathTileEn
 		final int points = 8;
 		
 		matrixStackIn.pushPose();
-		matrixStackIn.mulPose(Vector3f.XP.rotationDegrees(90f));
+		matrixStackIn.mulPose(Axis.XP.rotationDegrees(90f));
 		RenderFuncs.drawEllipse(radius, radius, points, matrixStackIn, buffer, packedLightIn, red, green, blue, alpha);
 		matrixStackIn.popPose();
 		
@@ -96,7 +96,7 @@ public class AetherBathRenderer extends BlockEntityRendererBase<AetherBathTileEn
 		
 		matrixStackIn.pushPose();
 		matrixStackIn.translate(.5f, 1.25f + yoffset, .5f);
-		matrixStackIn.mulPose(Vector3f.YP.rotationDegrees(rot));
+		matrixStackIn.mulPose(Axis.YP.rotationDegrees(rot));
 		
 		matrixStackIn.scale(scale, scale, scale);
 		

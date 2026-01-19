@@ -38,7 +38,7 @@ public class AetherUnravelerBlockEntity extends NativeAetherTickingTileEntity im
 	private int workTicks;
 	
 	public AetherUnravelerBlockEntity(BlockPos pos, BlockState state, int aether, int maxAether) {
-		super(AetheriaTileEntities.Unraveler, pos, state, aether, maxAether);
+		super(AetheriaTileEntities.Unraveler.get(), pos, state, aether, maxAether);
 		
 		this.setAutoSync(5);
 		this.handler.configureInOut(true, false);
@@ -347,7 +347,7 @@ public class AetherUnravelerBlockEntity extends NativeAetherTickingTileEntity im
 			}
 			
 			if (aetherTick != on) {
-				level.setBlockAndUpdate(worldPosition, AetheriaBlocks.unraveler.defaultBlockState().setValue(AetherUnravelerBlock.ON, aetherTick));
+				level.setBlockAndUpdate(worldPosition, AetheriaBlocks.unraveler.get().defaultBlockState().setValue(AetherUnravelerBlock.ON, aetherTick));
 			}
 			
 			on = aetherTick;

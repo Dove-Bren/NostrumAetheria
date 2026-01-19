@@ -7,23 +7,22 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.smanzana.nostrumaetheria.integration.curios.items.AetherCloakItem.ToggleUpgrades;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.registries.ForgeRegistryEntry;
 
 public final class AetherCloakToggleRecipe extends AetherCloakModificationRecipe {
 	
 	private final ToggleUpgrades upgradeType;
 
-	public AetherCloakToggleRecipe(ResourceLocation id, String group, @Nonnull ItemStack display, NonNullList<Ingredient> ingredients, ToggleUpgrades upgradeType) {
-		super(id, group, display, ingredients, makeTransformFunc(upgradeType));
+	public AetherCloakToggleRecipe(ResourceLocation id, String group, CraftingBookCategory category, @Nonnull ItemStack display, NonNullList<Ingredient> ingredients, ToggleUpgrades upgradeType) {
+		super(id, group, category, display, ingredients, makeTransformFunc(upgradeType));
 		this.upgradeType = upgradeType;
 	}
 	
@@ -50,10 +49,10 @@ public final class AetherCloakToggleRecipe extends AetherCloakModificationRecipe
 	
 	@Override
 	public RecipeSerializer<AetherCloakToggleRecipe> getSerializer() {
-		return AetheriaCrafting.aetherCloakToggleSerializer;
+		return AetheriaCrafting.aetherCloakToggleSerializer.get();
 	}
 	
-	public static class Serializer extends ForgeRegistryEntry<RecipeSerializer<?>>  implements RecipeSerializer<AetherCloakToggleRecipe> {
+	public static class Serializer implements RecipeSerializer<AetherCloakToggleRecipe> {
 		
 		public static final String ID = "aether_cloak_toggle";
 		
@@ -91,32 +90,53 @@ public final class AetherCloakToggleRecipe extends AetherCloakModificationRecipe
 				throw new JsonParseException("\"display\" section is required and must be a valid itemstack (not ingredient)");
 			}
 			
-			return new AetherCloakToggleRecipe(recipeId, group, displayStack, ingredients, upgrade);
+			final CraftingBookCategory category;
+			final String categoryRaw = GsonHelper.isStringValue(json, "category") ? GsonHelper.getAsString(json, "category") : null;
+			if (categoryRaw != null && !categoryRaw.isEmpty()) {
+				try {
+					category = CraftingBookCategory.valueOf(categoryRaw.toUpperCase());
+				} catch (Exception e) {
+					throw new JsonParseException("\"category\" section is required and must be a valid recipe category");
+				}
+			} else {
+				category = CraftingBookCategory.MISC;
+			}
+			
+			return new AetherCloakToggleRecipe(recipeId, group, category, displayStack, ingredients, upgrade);
 		}
 
 		@Override
 		public AetherCloakToggleRecipe fromNetwork(ResourceLocation recipeId,
 				FriendlyByteBuf buffer) {
-			// I think I can just piggy back off of shaped recipe serializer
-			ResourceLocation fakeRecipeId = new ResourceLocation(recipeId.getNamespace(), recipeId.getPath() + ".fake");
-			ShapelessRecipe base = RecipeSerializer.SHAPELESS_RECIPE.fromNetwork(fakeRecipeId, buffer);
+			// Copying shapeless recipe for first part
+			String group = buffer.readUtf();
+			CraftingBookCategory craftingbookcategory = buffer.readEnum(CraftingBookCategory.class);
+			int numIngredients = buffer.readVarInt();
+			NonNullList<Ingredient> ingredients = NonNullList.withSize(numIngredients, Ingredient.EMPTY);
 			
-			// Also read toggle func key
-			String toggleKey = buffer.readUtf(32767);
-			ToggleUpgrades upgrade = null;
-			try {
-				upgrade = ToggleUpgrades.valueOf(toggleKey.toUpperCase());
-			} catch (Exception e) {
-				throw new JsonParseException("Could not find Toggleable upgrade with key [" + toggleKey + "]");
+			for (int i = 0; i < numIngredients; i++) {
+				ingredients.set(i, Ingredient.fromNetwork(buffer));
 			}
 			
-			return new AetherCloakToggleRecipe(recipeId, base.getGroup(), base.getResultItem(), base.getIngredients(), upgrade);
+			ItemStack result = buffer.readItem();
+			
+			// Also read toggle func key
+			ToggleUpgrades upgrade = buffer.readEnum(ToggleUpgrades.class);
+			
+			return new AetherCloakToggleRecipe(recipeId, group, craftingbookcategory, result, ingredients, upgrade);
 		}
 
 		@Override
 		public void toNetwork(FriendlyByteBuf buffer, AetherCloakToggleRecipe recipe) {
-			RecipeSerializer.SHAPELESS_RECIPE.toNetwork(buffer, recipe);
-			buffer.writeUtf(recipe.getUpgradeType().name());
+			buffer.writeUtf(recipe.getGroup());
+			buffer.writeEnum(recipe.category());
+			buffer.writeVarInt(recipe.getIngredients().size());
+			
+			for (var ingredient : recipe.getIngredients()) {
+				ingredient.toNetwork(buffer);
+			}
+			buffer.writeItem(recipe.displayStack);
+			buffer.writeEnum(recipe.getUpgradeType());
 		}
 	}
 }

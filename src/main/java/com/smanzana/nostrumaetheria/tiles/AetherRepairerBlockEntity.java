@@ -27,7 +27,7 @@ public class AetherRepairerBlockEntity extends NativeAetherTickingTileEntity imp
 	private @Nonnull ItemStack stack = ItemStack.EMPTY;
 	
 	public AetherRepairerBlockEntity(BlockPos pos, BlockState state, int aether, int maxAether) {
-		super(AetheriaTileEntities.Repairer, pos, state, aether, maxAether);
+		super(AetheriaTileEntities.Repairer.get(), pos, state, aether, maxAether);
 		
 		this.setAutoSync(5);
 		this.handler.configureInOut(true, false);
@@ -226,7 +226,7 @@ public class AetherRepairerBlockEntity extends NativeAetherTickingTileEntity imp
 			}
 			
 			if (aetherTick != on) {
-				level.setBlockAndUpdate(worldPosition, AetheriaBlocks.repairer.defaultBlockState().setValue(AetherRepairerBlock.ON, aetherTick));
+				level.setBlockAndUpdate(worldPosition, AetheriaBlocks.repairer.get().defaultBlockState().setValue(AetherRepairerBlock.ON, aetherTick));
 			}
 			
 			on = aetherTick;

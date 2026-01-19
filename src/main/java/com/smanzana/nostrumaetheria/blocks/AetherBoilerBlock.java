@@ -1,7 +1,5 @@
 package com.smanzana.nostrumaetheria.blocks;
 
-import java.util.Random;
-
 import com.smanzana.nostrumaetheria.client.gui.container.AetherBoilerGui;
 import com.smanzana.nostrumaetheria.tiles.AetherBoilerBlockEntity;
 import com.smanzana.nostrumaetheria.tiles.AetheriaTileEntities;
@@ -16,6 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -88,7 +87,7 @@ public class AetherBoilerBlock extends BaseEntityBlock implements ILoreTagged {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Boiler);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Boiler.get());
 	}
 	
 	public boolean triggerEvent(BlockState state, Level worldIn, BlockPos pos, int id, int param) {
@@ -130,7 +129,7 @@ public class AetherBoilerBlock extends BaseEntityBlock implements ILoreTagged {
 	
 	@OnlyIn(Dist.CLIENT)
 	@Override
-	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, Random rand) {
+	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, RandomSource rand) {
 		if (null == stateIn || !stateIn.getValue(ON))
 			return;
 		

@@ -34,7 +34,7 @@ public class NetworkHandler {
 	
 	public NetworkHandler() {
 		
-		syncChannel = NetworkRegistry.newSimpleChannel(new ResourceLocation(NostrumAetheria.MODID, CHANNEL_SYNC_NAME),
+		syncChannel = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, CHANNEL_SYNC_NAME),
 				() -> PROTOCOL,
 				PROTOCOL::equals,
 				PROTOCOL::equals

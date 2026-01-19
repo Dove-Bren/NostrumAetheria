@@ -1,18 +1,16 @@
 package com.smanzana.nostrumaetheria.loot;
 
-import java.util.List;
-
 import javax.annotation.Nonnull;
 
-import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.loot.GlobalLootModifierSerializer;
+import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.common.loot.LootModifier;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -39,7 +37,7 @@ public class AddItemMod extends LootModifier {
 	
 	@Override
 	@Nonnull
-	public List<ItemStack> doApply(List<ItemStack> loot, LootContext context) {
+	public ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
 		final float rollChance = this.chance + Math.max(0f, context.getLootingModifier() * this.chancePerLoot);
 		if (context.getRandom().nextFloat() < rollChance) {
 			final int count = (max-min > 0 ? context.getRandom().nextInt(max-min) : 0)
@@ -51,27 +49,21 @@ public class AddItemMod extends LootModifier {
 		}
 		return loot;
 	}
-	
-	public static class Serializer extends GlobalLootModifierSerializer<AddItemMod> {
-		
-		public static final String ID = "add_item";
 
-		@Override
-		public AddItemMod read(ResourceLocation location, JsonObject object, LootItemCondition[] ailootcondition) {
-            Item addItem = ForgeRegistries.ITEMS.getValue(new ResourceLocation((GsonHelper.getAsString(object, "addItem"))));
-            float chance = GsonHelper.getAsFloat(object, "chance");
-        	int min = GsonHelper.getAsInt(object, "min");
-        	int max = GsonHelper.getAsInt(object, "max");
-        	float chancePerLoot = GsonHelper.getAsFloat(object, "chancePerLoot");
-        	int countPerLoot = GsonHelper.getAsInt(object, "countPerLoot");
-        	return new AddItemMod(ailootcondition, addItem, chance, min, max, chancePerLoot, countPerLoot);
-		}
-
-		@Override
-		public JsonObject write(AddItemMod instance) {
-			return this.makeConditions(instance.conditions);
-		}
-		
+	@Override
+	public Codec<? extends IGlobalLootModifier> codec() {
+		return CODEC;
 	}
 	
+	public static Codec<AddItemMod> CODEC = RecordCodecBuilder.create(inst -> LootModifier.codecStart(inst).and(
+			inst.group(
+				ForgeRegistries.ITEMS.getCodec().fieldOf("addItem").forGetter(m -> m.addItem),
+				Codec.FLOAT.fieldOf("chance").forGetter(m -> m.chance),
+				Codec.INT.fieldOf("min").forGetter(m -> m.min),
+				Codec.INT.fieldOf("max").forGetter(m -> m.max),
+				Codec.FLOAT.fieldOf("chancePerLoot").forGetter(m -> m.chancePerLoot),
+				Codec.INT.fieldOf("countPerLoot").forGetter(m -> m.countPerLoot)
+			)
+		).apply(inst, AddItemMod::new)
+	);
 }

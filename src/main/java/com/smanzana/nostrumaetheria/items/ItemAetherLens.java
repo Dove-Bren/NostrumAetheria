@@ -29,8 +29,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -55,9 +53,9 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 
 public class ItemAetherLens extends Item implements ILoreTagged, IAetherInfuserLens {
@@ -134,34 +132,34 @@ public class ItemAetherLens extends Item implements ILoreTagged, IAetherInfuserL
 		Item item = null;
 		switch (type) {
 		case SPREAD:
-			item = AetheriaItems.spreadAetherLens;
+			item = AetheriaItems.spreadAetherLens.get();
 			break;
 		case CHARGE:
-			item = AetheriaItems.chargeAetherLens;
+			item = AetheriaItems.chargeAetherLens.get();
 			break;
 		case GROW:
-			item = AetheriaItems.growAetherLens;
+			item = AetheriaItems.growAetherLens.get();
 			break;
 		case SWIFTNESS:
-			item = AetheriaItems.swiftnessAetherLens;
+			item = AetheriaItems.swiftnessAetherLens.get();
 			break;
 		case ELEVATOR:
-			item = AetheriaItems.elevatorAetherLens;
+			item = AetheriaItems.elevatorAetherLens.get();
 			break;
 		case HEAL:
-			item = AetheriaItems.healAetherLens;
+			item = AetheriaItems.healAetherLens.get();
 			break;
 		case BORE:
-			item = AetheriaItems.boreAetherLens;
+			item = AetheriaItems.boreAetherLens.get();
 			break;
 		case BORE_REVERSED:
-			item = AetheriaItems.reversedBoreAetherLens;
+			item = AetheriaItems.reversedBoreAetherLens.get();
 			break;
 		case MANA_REGEN:
-			item = AetheriaItems.manaRegenAetherLens;
+			item = AetheriaItems.manaRegenAetherLens.get();
 			break;
 		case NO_SPAWN:
-			item = AetheriaItems.noSpawnAetherLens;
+			item = AetheriaItems.noSpawnAetherLens.get();
 			break;
 		}
 		
@@ -217,12 +215,12 @@ public class ItemAetherLens extends Item implements ILoreTagged, IAetherInfuserL
 				return;
 			String lines[] = translation.split("\\|");
 			for (String line : lines) {
-				tooltip.add(new TextComponent(line));
+				tooltip.add(Component.literal(line));
 			}
 		}
 		
 		if (type.isMasterOnly()) {
-			tooltip.add(new TranslatableComponent("item.lens.master").withStyle(ChatFormatting.DARK_RED));
+			tooltip.add(Component.translatable("item.lens.master").withStyle(ChatFormatting.DARK_RED));
 		}
 	}
 	
@@ -356,7 +354,7 @@ public class ItemAetherLens extends Item implements ILoreTagged, IAetherInfuserL
 			final @Nullable BlockEntity te = world.getBlockEntity(pos);
 			
 			if (te != null) {
-				LazyOptional<IItemHandler> cap = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, dir.getOpposite());
+				LazyOptional<IItemHandler> cap = te.getCapability(ForgeCapabilities.ITEM_HANDLER, dir.getOpposite());
 				if (cap.isPresent()) {
 					List<ItemStack> toInsert = items;
 					items = new ArrayList<>(toInsert.size());

@@ -3,7 +3,7 @@ package com.smanzana.nostrumaetheria.proxy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class ClientProxy extends CommonProxy {
@@ -27,7 +27,7 @@ public class ClientProxy extends CommonProxy {
 	}
 	
 	@SubscribeEvent
-	public void onClientConnect(EntityJoinWorldEvent event) {
+	public void onClientConnect(EntityJoinLevelEvent event) {
 //		if (event.getEntity() == Minecraft.getInstance().thePlayer) {
 //			// Every time we join a world, request a copy of its networks
 //			

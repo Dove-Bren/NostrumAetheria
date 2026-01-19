@@ -99,7 +99,7 @@ public class WispBlock extends BaseEntityBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.WispBlockEnt);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.WispBlockEnt.get());
 	}
 	
 	@Override

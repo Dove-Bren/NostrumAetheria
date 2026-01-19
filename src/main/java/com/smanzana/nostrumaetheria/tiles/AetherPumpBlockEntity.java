@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class AetherPumpBlockEntity extends AetherTickingTileEntity {
 	
 	public AetherPumpBlockEntity(BlockPos pos, BlockState state) {
-		super(AetheriaTileEntities.Pump, pos, state, 0, 500);
+		super(AetheriaTileEntities.Pump.get(), pos, state, 0, 500);
 	}
 	
 	@Override

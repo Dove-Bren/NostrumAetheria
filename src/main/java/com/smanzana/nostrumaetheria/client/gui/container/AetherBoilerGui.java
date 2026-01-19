@@ -2,8 +2,8 @@ package com.smanzana.nostrumaetheria.client.gui.container;
 
 import javax.annotation.Nonnull;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumaetheria.NostrumAetheria;
 import com.smanzana.nostrumaetheria.api.aether.IAetherHandler;
 import com.smanzana.nostrumaetheria.network.NetworkHandler;
@@ -19,21 +19,19 @@ import com.smanzana.nostrummagica.util.RenderFuncs;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class AetherBoilerGui {
 	
-	private static final ResourceLocation TEXT= new ResourceLocation(NostrumAetheria.MODID + ":textures/gui/container/aether_boiler.png");
+	private static final ResourceLocation TEXT= ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "textures/gui/container/aether_boiler.png");
 	private static final int GUI_TEXT_WIDTH = 176;
 	private static final int GUI_TEXT_HEIGHT = 132;
 	private static final int GUI_TOP_INV_HOFFSET = 80;
@@ -73,7 +71,7 @@ public class AetherBoilerGui {
 		protected AetherBoilerBlockEntity chest;
 		
 		public AetherBoilerContainer(int windowId, Inventory playerInv, AetherBoilerBlockEntity chest) {
-			super(AetheriaContainers.Boiler, windowId, chest);
+			super(AetheriaContainers.Boiler.get(), windowId, chest);
 			this.chest = chest;
 						
 			// Construct player inventory
@@ -215,7 +213,7 @@ public class AetherBoilerGui {
 			if (boilerHandler != null) {
 				if (mouseX >= horizontalMargin + GUI_TOP_BAR_HOFFSET && mouseX <= horizontalMargin + GUI_TOP_BAR_HOFFSET + GUI_TOP_BAR_WIDTH
 						&& mouseY >= verticalMargin + GUI_TOP_BAR_VOFFSET && mouseY <= verticalMargin + GUI_TOP_BAR_VOFFSET + GUI_TOP_BAR_HEIGHT) {
-					renderTooltip(matrixStackIn, new TextComponent(String.format("%.2f / %.2f", boilerHandler.getAether(null) * .01f, boilerHandler.getMaxAether(null) * .01f)),
+					renderTooltip(matrixStackIn, Component.literal(String.format("%.2f / %.2f", boilerHandler.getAether(null) * .01f, boilerHandler.getMaxAether(null) * .01f)),
 							mouseX - horizontalMargin, mouseY - verticalMargin);
 				}
 			}
@@ -242,15 +240,17 @@ public class AetherBoilerGui {
 			private boolean pressed;
 			
 			public ModeButton(int x, int y, AetherBoilerGuiContainer gui) {
-				super(x, y, GUI_MODE_BUTTON_UI_WIDTH, GUI_MODE_BUTTON_UI_HEIGHT, TextComponent.EMPTY, (b) -> {
+				super(Button.builder(Component.empty(), (b) -> {
 					gui.modeClicked(b);
-				});
+				}).pos(x, y).size(GUI_MODE_BUTTON_UI_WIDTH, GUI_MODE_BUTTON_UI_HEIGHT));
 				pressed = false;
 			}
 			
 			@Override
 			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
-				this.isHovered = mouseX >= this.x && mouseY >= this.y && mouseX < this.x + this.width && mouseY < this.y + this.height;
+				final int x = getX();
+				final int y = getY();
+				this.isHovered = mouseX >= x && mouseY >= y && mouseX < x + this.width && mouseY < y + this.height;
 				
 				int textX = GUI_MODE_BUTTON_TEXT_HOFFSET;
 				if (pressed) {
@@ -277,7 +277,7 @@ public class AetherBoilerGui {
 				
 				// Draw tooltip if hovered
 				if (this.isHovered) {
-					AetherBoilerGuiContainer.this.renderTooltip(matrixStackIn, new TranslatableComponent("gui.aether_boiler.mode." + mode.getUnlocID()), mouseX + 8, mouseY + 8);
+					AetherBoilerGuiContainer.this.renderTooltip(matrixStackIn, Component.translatable("gui.aether_boiler.mode." + mode.getUnlocID()), mouseX + 8, mouseY + 8);
 				}
 			}
 			

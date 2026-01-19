@@ -22,7 +22,6 @@ import com.smanzana.nostrummagica.util.Inventories;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -80,9 +79,9 @@ public class ActivePendant extends Item implements ILoreTagged, ISpellEquipment 
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
-		tooltip.add(new TranslatableComponent("item.info.lyon.desc"));
+		tooltip.add(Component.translatable("item.info.lyon.desc"));
 		int charges = lyonGetWholeCharges(stack);
-		tooltip.add(new TranslatableComponent("item.info.pendant.charges", charges).withStyle(ChatFormatting.GREEN));
+		tooltip.add(Component.translatable("item.info.pendant.charges", charges).withStyle(ChatFormatting.GREEN));
 	}
 
 	@Override

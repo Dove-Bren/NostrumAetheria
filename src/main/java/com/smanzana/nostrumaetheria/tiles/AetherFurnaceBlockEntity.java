@@ -18,7 +18,7 @@ public class AetherFurnaceBlockEntity extends AetherFurnaceGenericTileEntity {
 	}
 	
 	public AetherFurnaceBlockEntity(BlockPos pos, BlockState state, Type type) {
-		super(AetheriaTileEntities.Furnace, pos, state, AetherFurnaceBlock.getFurnaceSlotsForType(type), 0, 500);
+		super(AetheriaTileEntities.Furnace.get(), pos, state, AetherFurnaceBlock.getFurnaceSlotsForType(type), 0, 500);
 		this.type = type;
 		
 	}

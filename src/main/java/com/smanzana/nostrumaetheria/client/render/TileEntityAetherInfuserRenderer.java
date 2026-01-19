@@ -23,7 +23,7 @@ public class TileEntityAetherInfuserRenderer extends BlockEntityRendererBase<Aet
 	
 	//private static final ModelResourceLocation ORB_MODEL_LOC = new ModelResourceLocation(new ResourceLocation(NostrumMagica.MODID, "effects/orb_pure"), "normal");
 	//private static IBakedModel MODEL_ORB;
-	public static final ResourceLocation SPARK_TEX_LOC = new ResourceLocation(NostrumMagica.MODID, "textures/effects/glow_orb.png");
+	public static final ResourceLocation SPARK_TEX_LOC = ResourceLocation.fromNamespaceAndPath(NostrumMagica.MODID, "textures/effects/glow_orb.png");
 	
 	private List<EffectSpark> sparks;
 	

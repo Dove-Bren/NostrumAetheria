@@ -9,12 +9,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.Minecart;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -49,12 +51,12 @@ public class EntityAetherBatteryMinecart extends Minecart {
 	
 	@Override
 	public BlockState getDisplayBlockState() {
-		return AetheriaBlocks.mediumBattery.defaultBlockState();
+		return AetheriaBlocks.mediumBattery.get().defaultBlockState();
 	}
 	
 	@Override
-	public ItemStack getCartItem() {
-		return new ItemStack(AetheriaItems.aetherBatteryMinecart);
+	public Item getDropItem() {
+		return AetheriaItems.aetherBatteryMinecart.get();
 	}
 
 	@Override
@@ -74,7 +76,7 @@ public class EntityAetherBatteryMinecart extends Minecart {
 	
 	@Override
 	public ItemStack getPickedResult(HitResult target) {
-		return getCartItem();
+		return new ItemStack(getDropItem());
 	}
 	
 	@Override
@@ -83,7 +85,7 @@ public class EntityAetherBatteryMinecart extends Minecart {
 		
 		this.discard();
 		if (this.level.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
-			ItemStack itemstack = new ItemStack(AetheriaItems.aetherBatteryMinecart, 1);
+			ItemStack itemstack = new ItemStack(AetheriaItems.aetherBatteryMinecart.get(), 1);
 
 			if (this.hasCustomName()) {
 				itemstack.setHoverName(this.getName());
@@ -160,11 +162,11 @@ public class EntityAetherBatteryMinecart extends Minecart {
 	}
 	
 	public int getMaxAether() {
-		return AetheriaBlocks.mediumBattery.getMaxAether();
+		return AetheriaBlocks.mediumBattery.get().getMaxAether();
 	}
 
 	@Override
-	public Packet<?> getAddEntityPacket() {
+	public Packet<ClientGamePacketListener> getAddEntityPacket() {
 		// Have to override and use forge to use with non-living Entity types even though parent defines
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}

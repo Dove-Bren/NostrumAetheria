@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 import javax.annotation.Nullable;
 
@@ -26,8 +25,10 @@ import com.smanzana.petcommand.api.entity.ITameableEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -41,10 +42,10 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.event.entity.living.LivingSpawnEvent;
-import net.minecraftforge.event.world.BlockEvent.BreakEvent;
-import net.minecraftforge.event.world.BlockEvent.EntityPlaceEvent;
-import net.minecraftforge.event.world.ChunkEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraftforge.event.level.BlockEvent.BreakEvent;
+import net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent;
+import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.eventbus.api.Event.Result;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -72,7 +73,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 	private List<AetherInfuserTileEntity.EffectSpark> sparks;
 	
 	public AetherInfuserTileEntity(BlockPos pos, BlockState state) {
-		super(AetheriaTileEntities.AetherInfuserEnt, pos, state, 0, MAX_CHARGE);
+		super(AetheriaTileEntities.AetherInfuserEnt.get(), pos, state, 0, MAX_CHARGE);
 		this.setAutoSync(5);
 		this.compWrapper.configureInOut(true, false);
 		nearbyChargeables = new HashMap<>();
@@ -187,7 +188,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 				// extra particles
 				final float CHANCE = (float) getCharge() / ((float) MAX_CHARGE * 1f);
 				final float RADIUS = 3;
-				final Random rand = NostrumMagica.rand;
+				final RandomSource rand = NostrumMagica.rand;
 				if (NostrumMagica.rand.nextFloat() < CHANCE) {
 					final double x = (worldPosition.getX() + .5 + (NostrumMagica.rand.nextFloat() * RADIUS)) - (RADIUS / 2f);
 					final double y = (worldPosition.getY() + 1.5 + (NostrumMagica.rand.nextFloat() * RADIUS)) - 1;
@@ -482,7 +483,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 		if (hasLens()) {
 			ItemStack held = centerAltar.getItem();
 			return !held.isEmpty()
-					&& held.getItem() == AetheriaItems.chargeAetherLens;
+					&& held.getItem() == AetheriaItems.chargeAetherLens.get();
 		}
 		
 		return false;
@@ -496,7 +497,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 		if (hasLens()) {
 			ItemStack held = centerAltar.getItem();
 			return !held.isEmpty()
-					&& held.getItem() == AetheriaItems.noSpawnAetherLens;
+					&& held.getItem() == AetheriaItems.noSpawnAetherLens.get();
 		}
 		
 		return false;
@@ -518,7 +519,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 		if (hasLens()) {
 			ItemStack held = centerAltar.getItem();
 			return !held.isEmpty()
-					&& held.getItem() == AetheriaItems.spreadAetherLens;
+					&& held.getItem() == AetheriaItems.spreadAetherLens.get();
 		}
 		return false;
 	}
@@ -544,28 +545,27 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 	}
 	
 	@SubscribeEvent(priority=EventPriority.LOWEST)
-	public void onMobSpawn(LivingSpawnEvent.CheckSpawn event) {
+	public void onMobSpawn(MobSpawnEvent.FinalizeSpawn event) {
 		if (event.getResult() != Result.DEFAULT) {
 			return;
 		}
 		
 		if (!this.hasMobSpawnPrevention()
-				|| event.isSpawner()
-				|| event.getWorld() != this.level
-				|| event.getEntityLiving() == null
-				|| !event.getEntityLiving().canChangeDimensions()
+				|| event.getSpawnType() == MobSpawnType.SPAWNER
+				|| event.getLevel() != this.level
+				|| event.getEntity() == null
+				|| !event.getEntity().canChangeDimensions()
 				) {
-			event.setResult(Result.DEFAULT);
-			return;
+			return;//event.setResult(Result.DEFAULT);
 		}
 		
 		// We have to have aether
 		if (this.getCharge() <= 0) {
-			event.setResult(Result.DEFAULT);
+			//event.setResult(Result.DEFAULT);
 			return;
 		}
 		
-		final LivingEntity entity = event.getEntityLiving();
+		final LivingEntity entity = event.getEntity();
 		
 		// Figure out what to not allow through
 		boolean isBad = false;
@@ -578,12 +578,13 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 			}
 		}
 		
-		event.setResult(Result.DEFAULT);
+		//event.setResult(Result.DEFAULT);
 		
 		if (isBad) {
 			final double radius = this.getMobSpawnProtectionRadius();
 			if (entity.distanceToSqr(worldPosition.getX() + .5, worldPosition.getY(), worldPosition.getZ() + .5) < radius * radius) {
-				event.setResult(Result.DENY);
+				event.setSpawnCancelled(true);
+				//event.setResult(Result.DENY);
 				
 				// Mob spawning happens a lot (and in bursts, or continuously if there's a spawner)
 				// so make most prevents free
@@ -597,7 +598,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 	
 	@SubscribeEvent
 	public void onBlockBreak(BreakEvent event) {
-		if (event.getWorld().isClientSide()) {
+		if (event.getLevel().isClientSide()) {
 			return;
 		}
 		
@@ -627,7 +628,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 	
 	@SubscribeEvent
 	public void onBlockPlace(EntityPlaceEvent event) {
-		if (event.getWorld().isClientSide()) {
+		if (event.getLevel().isClientSide()) {
 			return;
 		}
 		
@@ -657,7 +658,7 @@ public class AetherInfuserTileEntity extends AetherTickingTileEntity implements 
 	
 	@SubscribeEvent
 	public void onChunkLoad(ChunkEvent.Load event) {
-		if (event.getWorld() == null || event.getWorld().isClientSide()) {
+		if (event.getLevel() == null || event.getLevel().isClientSide()) {
 			return;
 		}
 		

@@ -1,111 +1,62 @@
 package com.smanzana.nostrumaetheria.blocks;
 
+import java.util.function.Supplier;
+
 import com.smanzana.nostrumaetheria.NostrumAetheria;
 import com.smanzana.nostrumaetheria.api.proxy.AetheriaIDs;
 import com.smanzana.nostrumaetheria.items.AetheriaItems;
 import com.smanzana.nostrummagica.loretag.ILoreTagged;
 import com.smanzana.nostrummagica.loretag.LoreRegistry;
 
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.ObjectHolder;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
-@Mod.EventBusSubscriber(modid = NostrumAetheria.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-@ObjectHolder(NostrumAetheria.MODID)
 public class AetheriaBlocks {
 	
-	@ObjectHolder(AetheriaIDs.INFINITE_AETHER_BLOCK) public static InfiniteAetherBlock infiteAetherBlock;
-	@ObjectHolder(AetheriaIDs.SMALL_BATTERY) public static AetherBatteryBlock smallBattery;
-	@ObjectHolder(AetheriaIDs.MEDIUM_BATTERY) public static AetherBatteryBlock mediumBattery;
-	@ObjectHolder(AetheriaIDs.LARGE_BATTERY) public static AetherBatteryBlock largeBattery;
-	@ObjectHolder(AetheriaIDs.GIANT_BARRY) public static AetherBatteryBlock giantBattery;
-	@ObjectHolder(AetheriaIDs.RELAY) public static AetherRelay relay;
-	@ObjectHolder(AetheriaIDs.ENHANCED_RELAY) public static EnhancedAetherRelay enhancedRelay;
-	@ObjectHolder(AetheriaIDs.SMALL_FURNACE) public static AetherFurnaceBlock smallFurnace;
-	@ObjectHolder(AetheriaIDs.MEDIUM_FURNACE) public static AetherFurnaceBlock mediumFurnace;
-	@ObjectHolder(AetheriaIDs.LARGE_FURNACE) public static AetherFurnaceBlock largeFurnace;
-	@ObjectHolder(AetheriaIDs.BOILER) public static AetherBoilerBlock boiler;
-	@ObjectHolder(AetheriaIDs.BATH) public static AetherBathBlock bath;
-	@ObjectHolder(AetheriaIDs.CHARGER) public static AetherChargerBlock charger;
-	@ObjectHolder(AetheriaIDs.REPAIRER) public static AetherRepairerBlock repairer;
-	@ObjectHolder(AetheriaIDs.UNRAVELER) public static AetherUnravelerBlock unraveler;
-	@ObjectHolder(AetheriaIDs.PUMP) public static AetherPumpBlock pump;
-	@ObjectHolder(AetheriaIDs.WISP_BLOCK) public static Block wispBlock;
-	@ObjectHolder(AetheriaIDs.AETHER_INFUSER) public static Block infuser;
-	@ObjectHolder(AetheriaIDs.LENS_HOLDER) public static Block lensHolder;
+	public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NostrumAetheria.MODID);
+	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NostrumAetheria.MODID);
+	
+	public static final RegistryObject<InfiniteAetherBlock> infiteAetherBlock = registerBlockItem(AetheriaIDs.INFINITE_AETHER_BLOCK, () -> new InfiniteAetherBlock());
+	public static final RegistryObject<AetherBatteryBlock> smallBattery = registerBlockItem(AetheriaIDs.SMALL_BATTERY, () -> new AetherBatteryBlock(AetherBatteryBlock.Size.SMALL));
+	public static final RegistryObject<AetherBatteryBlock> mediumBattery = registerBlockItem(AetheriaIDs.MEDIUM_BATTERY, () -> new AetherBatteryBlock(AetherBatteryBlock.Size.MEDIUM));
+	public static final RegistryObject<AetherBatteryBlock> largeBattery = registerBlockItem(AetheriaIDs.LARGE_BATTERY, () -> new AetherBatteryBlock(AetherBatteryBlock.Size.LARGE));
+	public static final RegistryObject<AetherBatteryBlock> giantBattery = registerBlockItem(AetheriaIDs.GIANT_BARRY, () -> new AetherBatteryBlock(AetherBatteryBlock.Size.GIANT));
+	public static final RegistryObject<AetherRelay> relay = registerBlockItem(AetheriaIDs.RELAY, () -> new AetherRelay());
+	public static final RegistryObject<EnhancedAetherRelay> enhancedRelay = registerBlockItem(AetheriaIDs.ENHANCED_RELAY, () -> new EnhancedAetherRelay());
+	public static final RegistryObject<AetherFurnaceBlock> smallFurnace = registerBlockItem(AetheriaIDs.SMALL_FURNACE, () -> new AetherFurnaceBlock(AetherFurnaceBlock.Type.SMALL));
+	public static final RegistryObject<AetherFurnaceBlock> mediumFurnace = registerBlockItem(AetheriaIDs.MEDIUM_FURNACE, () -> new AetherFurnaceBlock(AetherFurnaceBlock.Type.MEDIUM));
+	public static final RegistryObject<AetherFurnaceBlock> largeFurnace = registerBlockItem(AetheriaIDs.LARGE_FURNACE, () -> new AetherFurnaceBlock(AetherFurnaceBlock.Type.LARGE));
+	public static final RegistryObject<AetherBoilerBlock> boiler = registerBlockItem(AetheriaIDs.BOILER, () -> new AetherBoilerBlock());
+	public static final RegistryObject<AetherBathBlock> bath = registerBlockItem(AetheriaIDs.BATH, () -> new AetherBathBlock());
+	public static final RegistryObject<AetherChargerBlock> charger = registerBlockItem(AetheriaIDs.CHARGER, () -> new AetherChargerBlock());
+	public static final RegistryObject<AetherRepairerBlock> repairer = registerBlockItem(AetheriaIDs.REPAIRER, () -> new AetherRepairerBlock());
+	public static final RegistryObject<AetherUnravelerBlock> unraveler = registerBlockItem(AetheriaIDs.UNRAVELER, () -> new AetherUnravelerBlock());
+	public static final RegistryObject<AetherPumpBlock> pump = registerBlockItem(AetheriaIDs.PUMP, () -> new AetherPumpBlock());
+	public static final RegistryObject<WispBlock> wispBlock = registerBlockItem(AetheriaIDs.WISP_BLOCK, () -> new WispBlock());
+	public static final RegistryObject<AetherInfuser> infuser = registerBlockItem(AetheriaIDs.AETHER_INFUSER, () -> new AetherInfuser());
+	public static final RegistryObject<LensHolderBlock> lensHolder = registerBlockItem(AetheriaIDs.LENS_HOLDER, () -> new LensHolderBlock());
 
-	private static void registerBlockItem(Block block, ResourceLocation registryName, Item.Properties builder, IForgeRegistry<Item> registry) {
-		BlockItem item = new BlockItem(block, builder);
-    	item.setRegistryName(registryName);
-    	registry.register(item);
+	private static <T extends Block> RegistryObject<T> registerBlockItem(String id, Supplier<T> block) {
+		final var registryObject = registerBlock(id, block);
+		ITEMS.register(id, () -> {
+			return new BlockItem(registryObject.get(), AetheriaItems.PropBase());
+		});
+		return registryObject;
 	}
 	
-	private static void registerBlockItem(Block block, ResourceLocation registryName, IForgeRegistry<Item> registry) {
-		registerBlockItem(block, registryName, AetheriaItems.PropBase(), registry);
-	}
-	
-    @SubscribeEvent
-    public static void registerItems(RegistryEvent.Register<Item> event) {
-    	final IForgeRegistry<Item> registry = event.getRegistry();
-    	
-    	registerBlockItem(infiteAetherBlock, infiteAetherBlock.getRegistryName(), registry);
-    	registerBlockItem(smallBattery, smallBattery.getRegistryName(), registry);
-    	registerBlockItem(mediumBattery, mediumBattery.getRegistryName(), registry);
-    	registerBlockItem(largeBattery, largeBattery.getRegistryName(), registry);
-    	registerBlockItem(giantBattery, giantBattery.getRegistryName(), registry);
-    	registerBlockItem(relay, relay.getRegistryName(), registry);
-    	registerBlockItem(smallFurnace, smallFurnace.getRegistryName(), registry);
-    	registerBlockItem(mediumFurnace, mediumFurnace.getRegistryName(), registry);
-    	registerBlockItem(largeFurnace, largeFurnace.getRegistryName(), registry);
-    	registerBlockItem(boiler, boiler.getRegistryName(), registry);
-    	registerBlockItem(bath, bath.getRegistryName(), registry);
-    	registerBlockItem(charger, charger.getRegistryName(), registry);
-    	registerBlockItem(repairer, repairer.getRegistryName(), registry);
-    	registerBlockItem(unraveler, unraveler.getRegistryName(), registry);
-    	registerBlockItem(pump, pump.getRegistryName(), registry);
-    	registerBlockItem(wispBlock, wispBlock.getRegistryName(), registry);
-    	registerBlockItem(infuser, infuser.getRegistryName(), registry);
-    	registerBlockItem(enhancedRelay, enhancedRelay.getRegistryName(), registry);
-    	registerBlockItem(lensHolder, lensHolder.getRegistryName(), registry);
+    private static <T extends Block> RegistryObject<T> registerBlock(String id, Supplier<T> block) {
+    	return BLOCKS.register(id, () -> {
+    		final var rawBlock = block.get();
+    		
+    		if (block instanceof ILoreTagged loreTag) {
+    			LoreRegistry.instance().register(loreTag);
+    		}
+    		
+    		return rawBlock;
+    	});
     }
-    
-    private static void registerBlock(Block block, String registryName, IForgeRegistry<Block> registry) {
-    	block.setRegistryName(registryName);
-    	registry.register(block);
-    	
-    	if (block instanceof ILoreTagged) {
-    		LoreRegistry.instance().register((ILoreTagged)block);
-    	}
-    }
-    
-    @SubscribeEvent
-    public static void registerBlocks(RegistryEvent.Register<Block> event) {
-		final IForgeRegistry<Block> registry = event.getRegistry();
-		
-    	registerBlock(new InfiniteAetherBlock(), AetheriaIDs.INFINITE_AETHER_BLOCK, registry);
-    	registerBlock(new AetherBatteryBlock(AetherBatteryBlock.Size.SMALL), AetheriaIDs.SMALL_BATTERY, registry);
-    	registerBlock(new AetherBatteryBlock(AetherBatteryBlock.Size.MEDIUM), AetheriaIDs.MEDIUM_BATTERY, registry);
-    	registerBlock(new AetherBatteryBlock(AetherBatteryBlock.Size.LARGE), AetheriaIDs.LARGE_BATTERY, registry);
-    	registerBlock(new AetherBatteryBlock(AetherBatteryBlock.Size.GIANT), AetheriaIDs.GIANT_BARRY, registry);
-    	registerBlock(new AetherRelay(), AetheriaIDs.RELAY, registry);
-    	registerBlock(new AetherFurnaceBlock(AetherFurnaceBlock.Type.SMALL), AetheriaIDs.SMALL_FURNACE, registry);
-    	registerBlock(new AetherFurnaceBlock(AetherFurnaceBlock.Type.MEDIUM), AetheriaIDs.MEDIUM_FURNACE, registry);
-    	registerBlock(new AetherFurnaceBlock(AetherFurnaceBlock.Type.LARGE), AetheriaIDs.LARGE_FURNACE, registry);
-    	registerBlock(new AetherBoilerBlock(), AetheriaIDs.BOILER, registry);
-    	registerBlock(new AetherBathBlock(), AetheriaIDs.BATH, registry);
-    	registerBlock(new AetherChargerBlock(), AetheriaIDs.CHARGER, registry);
-    	registerBlock(new AetherRepairerBlock(), AetheriaIDs.REPAIRER, registry);
-    	registerBlock(new AetherUnravelerBlock(), AetheriaIDs.UNRAVELER, registry);
-    	registerBlock(new AetherPumpBlock(), AetheriaIDs.PUMP, registry);
-    	registerBlock(new WispBlock(), AetheriaIDs.WISP_BLOCK, registry);
-    	registerBlock(new AetherInfuser(), AetheriaIDs.AETHER_INFUSER, registry);
-    	registerBlock(new EnhancedAetherRelay(), AetheriaIDs.ENHANCED_RELAY, registry);
-    	registerBlock(new LensHolderBlock(), AetheriaIDs.LENS_HOLDER, registry);
-	}
 }

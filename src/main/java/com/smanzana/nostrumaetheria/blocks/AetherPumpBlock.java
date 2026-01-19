@@ -1,7 +1,5 @@
 package com.smanzana.nostrumaetheria.blocks;
 
-import java.util.Random;
-
 import com.smanzana.nostrumaetheria.tiles.AetherPumpBlockEntity;
 import com.smanzana.nostrumaetheria.tiles.AetheriaTileEntities;
 import com.smanzana.nostrummagica.loretag.ELoreCategory;
@@ -11,6 +9,7 @@ import com.smanzana.nostrummagica.tile.TickableBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -92,7 +91,7 @@ public class AetherPumpBlock extends BaseEntityBlock implements ILoreTagged {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Pump);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Pump.get());
 	}
 	
 	public boolean triggerEvent(BlockState state, Level worldIn, BlockPos pos, int id, int param) {
@@ -112,7 +111,7 @@ public class AetherPumpBlock extends BaseEntityBlock implements ILoreTagged {
 	
 	@OnlyIn(Dist.CLIENT)
 	@Override
-	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, Random rand) {
+	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, RandomSource rand) {
 		super.animateTick(stateIn, worldIn, pos, rand);
 	}
 	

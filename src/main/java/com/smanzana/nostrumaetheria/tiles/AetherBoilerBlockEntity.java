@@ -21,9 +21,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
-import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 
 public class AetherBoilerBlockEntity extends AetherFurnaceGenericTileEntity {
@@ -51,7 +51,7 @@ public class AetherBoilerBlockEntity extends AetherFurnaceGenericTileEntity {
 	protected BoilerBurnMode mode;
 	
 	public AetherBoilerBlockEntity(BlockPos pos, BlockState state) {
-		super(AetheriaTileEntities.Boiler, pos, state, 1, 0, 500);
+		super(AetheriaTileEntities.Boiler.get(), pos, state, 1, 0, 500);
 		mode = BoilerBurnMode.FOCUS_AETHER;
 	}
 	
@@ -117,14 +117,14 @@ public class AetherBoilerBlockEntity extends AetherFurnaceGenericTileEntity {
 	}
 
 	public boolean hasCapability(Capability<?> capability, Direction facing) {
-		return (facing == Direction.DOWN && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY);
+		return (facing == Direction.DOWN && capability == ForgeCapabilities.ITEM_HANDLER);
 	}
 	
 	private LazyOptional<IItemHandler> handlerProxy = null;
 
 	@Override
 	public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction facing) {
-		if (facing != null && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+		if (facing != null && capability == ForgeCapabilities.ITEM_HANDLER) {
 			if (facing == Direction.DOWN) {
 				
 				// Proxy up to a furnace that's above us, if there is one
@@ -196,7 +196,7 @@ public class AetherBoilerBlockEntity extends AetherFurnaceGenericTileEntity {
 	@Override
 	protected void onBurningChange(boolean newBurning) {
 		BlockState state = level.getBlockState(worldPosition);
-		level.setBlockAndUpdate(worldPosition, AetheriaBlocks.boiler.defaultBlockState().setValue(AetherBoilerBlock.ON, newBurning).setValue(AetherBoilerBlock.FACING, state.getValue(AetherBoilerBlock.FACING)));
+		level.setBlockAndUpdate(worldPosition, AetheriaBlocks.boiler.get().defaultBlockState().setValue(AetherBoilerBlock.ON, newBurning).setValue(AetherBoilerBlock.FACING, state.getValue(AetherBoilerBlock.FACING)));
 	}
 	
 	@Override

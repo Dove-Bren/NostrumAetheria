@@ -2,11 +2,12 @@ package com.smanzana.nostrumaetheria.client.render;
 
 import javax.annotation.Nonnull;
 
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Matrix3f;
-import com.mojang.math.Matrix4f;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import com.smanzana.nostrumaetheria.tiles.WispBlockTileEntity;
 import com.smanzana.nostrummagica.NostrumMagica;
 import com.smanzana.nostrummagica.client.gui.SpellIcon;
@@ -26,9 +27,9 @@ import net.minecraft.world.phys.Vec3;
 public class TileEntityWispBlockRenderer extends BlockEntityRendererBase<WispBlockTileEntity> {
 
 	//private static final ResourceLocation MODEL_LOC = new ResourceLocation(NostrumMagica.MODID, "block/crystal.obj");
-	public static final ResourceLocation BASE_TEX_LOC = new ResourceLocation(NostrumMagica.MODID, "textures/block/stone_generic1.png");
-	public static final ResourceLocation PLATFORM_TEX_LOC = new ResourceLocation(NostrumMagica.MODID, "textures/block/ceramic_generic.png");
-	public static final ResourceLocation GEM_TEX_LOC = new ResourceLocation(NostrumMagica.MODID, "textures/models/crystal_blank.png");
+	public static final ResourceLocation BASE_TEX_LOC = ResourceLocation.fromNamespaceAndPath(NostrumMagica.MODID, "textures/block/stone_generic1.png");
+	public static final ResourceLocation PLATFORM_TEX_LOC = ResourceLocation.fromNamespaceAndPath(NostrumMagica.MODID, "textures/block/ceramic_generic.png");
+	public static final ResourceLocation GEM_TEX_LOC = ResourceLocation.fromNamespaceAndPath(NostrumMagica.MODID, "textures/models/crystal_blank.png");
 	
 	//private IBakedModel model;
 	
@@ -256,7 +257,7 @@ public class TileEntityWispBlockRenderer extends BlockEntityRendererBase<WispBlo
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(0, .8 + platOffset, 0);
 			matrixStackIn.scale(.5f, .5f, .5f);
-			matrixStackIn.mulPose(Vector3f.YP.rotationDegrees(360f * progressLong));
+			matrixStackIn.mulPose(Axis.YP.rotationDegrees(360f * progressLong));
 			renderPlatform(matrixStackIn, buffer, combinedLightIn);
 			matrixStackIn.popPose();
 		}
@@ -265,9 +266,9 @@ public class TileEntityWispBlockRenderer extends BlockEntityRendererBase<WispBlo
 		if (!scroll.isEmpty()) {
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(0, 1.31 + platOffset, 0);
-			matrixStackIn.mulPose(Vector3f.YP.rotationDegrees(360f * progressLong));
+			matrixStackIn.mulPose(Axis.YP.rotationDegrees(360f * progressLong));
 			matrixStackIn.translate(0, 0, .1);
-			matrixStackIn.mulPose(Vector3f.XP.rotationDegrees(90f));
+			matrixStackIn.mulPose(Axis.XP.rotationDegrees(90f));
 			
 			matrixStackIn.scale(.25f, .25f, .25f);
 			//OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
@@ -281,9 +282,9 @@ public class TileEntityWispBlockRenderer extends BlockEntityRendererBase<WispBlo
 		if (!reagents.isEmpty()) {
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(0, 1.31 + platOffset, 0);
-			matrixStackIn.mulPose(Vector3f.YP.rotationDegrees(360f * progressLong));
+			matrixStackIn.mulPose(Axis.YP.rotationDegrees(360f * progressLong));
 			matrixStackIn.translate(0, 0, -.15);
-			matrixStackIn.mulPose(Vector3f.XP.rotationDegrees(90f));
+			matrixStackIn.mulPose(Axis.XP.rotationDegrees(90f));
 			
 			matrixStackIn.scale(.25f, .25f, .25f);
 			
@@ -304,9 +305,9 @@ public class TileEntityWispBlockRenderer extends BlockEntityRendererBase<WispBlo
 				matrixStackIn.pushPose();
 				matrixStackIn.translate(0, 2 + platOffset, 0);
 				matrixStackIn.scale(.5f, .5f, .5f);
-				matrixStackIn.mulPose(Vector3f.YN.rotationDegrees(90f + (float) (360.0 * (Math.atan2(z, x) / (2 * Math.PI)))));
+				matrixStackIn.mulPose(Axis.YN.rotationDegrees(90f + (float) (360.0 * (Math.atan2(z, x) / (2 * Math.PI)))));
 				matrixStackIn.translate(.5, 0, 0);
-				matrixStackIn.mulPose(Vector3f.ZP.rotationDegrees(180f));
+				matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180f));
 				// Make billboard
 				SpellIcon.get(spellIcon).render(matrixStackIn, bufferIn, combinedLightIn, 1f, 1f, 1f, .4f, 1, 1);
 				matrixStackIn.popPose();
@@ -331,7 +332,7 @@ public class TileEntityWispBlockRenderer extends BlockEntityRendererBase<WispBlo
 				
 				matrixStackIn.pushPose();
 				matrixStackIn.translate(0, .8, 0);
-				matrixStackIn.mulPose(Vector3f.YN.rotationDegrees(rotoffset + (360f * ((float) i / (float) count))));
+				matrixStackIn.mulPose(Axis.YN.rotationDegrees(rotoffset + (360f * ((float) i / (float) count))));
 				matrixStackIn.translate(0, voffset, .3);
 				matrixStackIn.scale(.05f, .05f, .05f);
 				

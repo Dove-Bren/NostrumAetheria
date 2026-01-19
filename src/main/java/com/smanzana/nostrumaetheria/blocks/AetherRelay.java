@@ -1,7 +1,5 @@
 package com.smanzana.nostrumaetheria.blocks;
 
-import java.util.Random;
-
 import com.smanzana.nostrumaetheria.tiles.AetherRelayEntity;
 import com.smanzana.nostrumaetheria.tiles.AetheriaTileEntities;
 import com.smanzana.nostrummagica.item.PositionCrystal;
@@ -14,6 +12,7 @@ import com.smanzana.nostrummagica.util.DimensionUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -175,7 +174,7 @@ public class AetherRelay extends BaseEntityBlock implements ILoreTagged {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Relay);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Relay.get());
 	}
 	
 	public boolean triggerEvent(BlockState state, Level worldIn, BlockPos pos, int id, int param) {
@@ -202,7 +201,7 @@ public class AetherRelay extends BaseEntityBlock implements ILoreTagged {
 	
 	@Override
 	@OnlyIn(Dist.CLIENT)
-	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, Random rand) {
+	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, RandomSource rand) {
 		
 	}
 	

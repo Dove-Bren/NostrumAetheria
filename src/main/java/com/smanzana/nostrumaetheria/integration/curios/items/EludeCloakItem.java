@@ -6,12 +6,11 @@ import com.smanzana.nostrummagica.NostrumMagica;
 import com.smanzana.nostrummagica.integration.curios.items.NostrumCurio;
 import com.smanzana.nostrummagica.sound.NostrumMagicaSounds;
 
+import net.minecraft.util.Mth;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.damagesource.EntityDamageSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -32,9 +31,9 @@ public class EludeCloakItem extends NostrumCurio {
 			return;
 		}
 		
-		if (event.getAmount() > 0f && event.getEntityLiving() instanceof Player && event.getSource() instanceof EntityDamageSource) {
-			Entity source = ((EntityDamageSource) event.getSource()).getEntity();
-			Player player = (Player) event.getEntityLiving();
+		if (event.getAmount() > 0f && event.getEntity() instanceof Player && event.getSource().getEntity() != null) {
+			Entity source = event.getSource().getEntity();
+			Player player = (Player) event.getEntity();
 			Container inv = NostrumMagica.CuriosProxy.getCurios(player);
 			if (inv != null) {
 				for (int i = 0; i < inv.getContainerSize(); i++) {

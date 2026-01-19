@@ -15,7 +15,6 @@ import com.smanzana.nostrummagica.spelltome.SpellCastSummary;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -64,9 +63,9 @@ public class PassivePendant extends AetherItem implements ILoreTagged, ISpellEqu
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
-		tooltip.add(new TranslatableComponent("item.info.aen.desc"));
+		tooltip.add(Component.translatable("item.info.aen.desc"));
 		int charges = getWholeCharges(stack);
-		tooltip.add(new TranslatableComponent("item.info.pendant.charges", charges).withStyle(ChatFormatting.GREEN));
+		tooltip.add(Component.translatable("item.info.pendant.charges", charges).withStyle(ChatFormatting.GREEN));
 	}
 
 	@Override

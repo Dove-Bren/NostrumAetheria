@@ -1,7 +1,5 @@
 package com.smanzana.nostrumaetheria.blocks;
 
-import java.util.Random;
-
 import javax.annotation.Nonnull;
 
 import com.smanzana.nostrumaetheria.api.recipes.IAetherRepairerRecipe;
@@ -20,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -100,7 +99,7 @@ public class AetherRepairerBlock extends BaseEntityBlock implements ILoreTagged 
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Repairer);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.Repairer.get());
 	}
 	
 	public boolean triggerEvent(BlockState state, Level worldIn, BlockPos pos, int id, int param) {
@@ -141,7 +140,7 @@ public class AetherRepairerBlock extends BaseEntityBlock implements ILoreTagged 
 	
 	@OnlyIn(Dist.CLIENT)
 	@Override
-	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, Random rand) {
+	public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, RandomSource rand) {
 		if (null == stateIn || !stateIn.getValue(ON))
 			return;
 		
@@ -202,17 +201,15 @@ public class AetherRepairerBlock extends BaseEntityBlock implements ILoreTagged 
 			final float enchantMod;
 			
 			ArmorItem armor = (ArmorItem) stack.getItem();
-			switch (armor.getSlot()) {
-			case FEET:
-			case HEAD:
+			switch (armor.getType()) {
+			case BOOTS:
+			case HELMET:
 				base = 20f;
 				break;
-			case LEGS:
+			case LEGGINGS:
 				base = 30f;
 				break;
-			case CHEST:
-			case MAINHAND:
-			case OFFHAND:
+			case CHESTPLATE:
 			default:
 				base = 40f;
 				break;

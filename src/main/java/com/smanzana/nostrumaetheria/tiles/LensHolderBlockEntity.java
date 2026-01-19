@@ -31,7 +31,7 @@ public class LensHolderBlockEntity extends BlockEntity implements WorldlyContain
 	}
 	
 	public LensHolderBlockEntity(BlockPos pos, BlockState state) {
-		this(AetheriaTileEntities.LensHolder, pos, state);
+		this(AetheriaTileEntities.LensHolder.get(), pos, state);
 	}
 	
 	public @Nonnull ItemStack getItem() {

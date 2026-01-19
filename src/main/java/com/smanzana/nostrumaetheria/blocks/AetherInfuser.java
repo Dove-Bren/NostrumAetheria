@@ -28,7 +28,7 @@ public class AetherInfuser extends BaseEntityBlock {
 		super(Block.Properties.of(Material.STONE)
 				.strength(5.0f, 8.0f)
 				.sound(SoundType.STONE)
-				.noDrops()
+				.noLootTable()
 				.noOcclusion() // so that light f or TE is non-zero
 				);
 		
@@ -55,7 +55,7 @@ public class AetherInfuser extends BaseEntityBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.AetherInfuserEnt);
+		return TickableBlockEntity.createTickerHelper(type, AetheriaTileEntities.AetherInfuserEnt.get());
 	}
 	
 	// TODO need the event stuff from ContainerBlock?
@@ -75,7 +75,7 @@ public class AetherInfuser extends BaseEntityBlock {
 	}
 	
 	public static void SetBlock(Level world, BlockPos pos, boolean master) {
-		world.setBlockAndUpdate(pos, AetheriaBlocks.infuser.defaultBlockState().setValue(MASTER, master));
+		world.setBlockAndUpdate(pos, AetheriaBlocks.infuser.get().defaultBlockState().setValue(MASTER, master));
 	}
 	
 	public static boolean CreateAetherInfuser(Level world, BlockPos pos) {

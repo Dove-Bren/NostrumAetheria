@@ -10,7 +10,6 @@ import com.smanzana.nostrummagica.loretag.ILoreTagged;
 import com.smanzana.nostrummagica.loretag.Lore;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -57,7 +56,7 @@ public class AetherGem extends AetherItem implements ILoreTagged {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
-		tooltip.add(new TranslatableComponent("item.info.aether_gem.desc"));
+		tooltip.add(Component.translatable("item.info.aether_gem.desc"));
 		super.appendHoverText(stack, worldIn, tooltip, flagIn);
 	}
 

@@ -29,10 +29,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.ModelBakeEvent;
-import net.minecraftforge.client.event.ModelRegistryEvent;
-import net.minecraftforge.client.event.TextureStitchEvent;
-import net.minecraftforge.client.model.ForgeModelBakery;
+import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -48,85 +45,64 @@ public class ClientInit {
 	
 	@SubscribeEvent
 	public static void clientSetup(FMLClientSetupEvent event) {
-		MenuScreens.register(AetheriaContainers.ActivePendant, ActivePendantGui.ActivePendantGuiContainer::new);
-		MenuScreens.register(AetheriaContainers.Boiler, AetherBoilerGui.AetherBoilerGuiContainer::new);
-		MenuScreens.register(AetheriaContainers.Charger, AetherChargerGui.AetherChargerGuiContainer::new);
-		MenuScreens.register(AetheriaContainers.Furnace, AetherFurnaceGui.AetherFurnaceGuiContainer::new);
-		MenuScreens.register(AetheriaContainers.Repairer, AetherRepairerGui.AetherRepairerGuiContainer::new);
-		MenuScreens.register(AetheriaContainers.Unraveler, AetherUnravelerGui.AetherUnravelerGuiContainer::new);
-		MenuScreens.register(AetheriaContainers.WispBlock, WispBlockGui.WispBlockGuiContainer::new);
+		MenuScreens.register(AetheriaContainers.ActivePendant.get(), ActivePendantGui.ActivePendantGuiContainer::new);
+		MenuScreens.register(AetheriaContainers.Boiler.get(), AetherBoilerGui.AetherBoilerGuiContainer::new);
+		MenuScreens.register(AetheriaContainers.Charger.get(), AetherChargerGui.AetherChargerGuiContainer::new);
+		MenuScreens.register(AetheriaContainers.Furnace.get(), AetherFurnaceGui.AetherFurnaceGuiContainer::new);
+		MenuScreens.register(AetheriaContainers.Repairer.get(), AetherRepairerGui.AetherRepairerGuiContainer::new);
+		MenuScreens.register(AetheriaContainers.Unraveler.get(), AetherUnravelerGui.AetherUnravelerGuiContainer::new);
+		MenuScreens.register(AetheriaContainers.WispBlock.get(), WispBlockGui.WispBlockGuiContainer::new);
 		
 		registerBlockRenderLayers();
 	}
 	
 	@SubscribeEvent
 	public static final void registerTileEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		TileEntityAetherDebugRenderer.registerFor(event, AetheriaTileEntities.InfiniteBlock);
-		TileEntityAetherDebugRenderer.registerFor(event, AetheriaTileEntities.Battery);
-		event.registerBlockEntityRenderer(AetheriaTileEntities.Relay, AetherRelayRenderer::new);
-		event.registerBlockEntityRenderer(AetheriaTileEntities.EnhancedRelay, AetherRelayRenderer::new);
-		event.registerBlockEntityRenderer(AetheriaTileEntities.Battery,	AetherBatteryRenderer::new);
-		event.registerBlockEntityRenderer(AetheriaTileEntities.Bath, AetherBathRenderer::new);
-		event.registerBlockEntityRenderer(AetheriaTileEntities.AetherInfuserEnt, TileEntityAetherInfuserRenderer::new);
-		event.registerBlockEntityRenderer(AetheriaTileEntities.WispBlockEnt, TileEntityWispBlockRenderer::new);
-		event.registerBlockEntityRenderer(AetheriaTileEntities.LensHolder, LensHolderBlockEntityRenderer::new);
+		TileEntityAetherDebugRenderer.registerFor(event, AetheriaTileEntities.InfiniteBlock.get());
+		TileEntityAetherDebugRenderer.registerFor(event, AetheriaTileEntities.Battery.get());
+		event.registerBlockEntityRenderer(AetheriaTileEntities.Relay.get(), AetherRelayRenderer::new);
+		event.registerBlockEntityRenderer(AetheriaTileEntities.EnhancedRelay.get(), AetherRelayRenderer::new);
+		event.registerBlockEntityRenderer(AetheriaTileEntities.Battery.get(),	AetherBatteryRenderer::new);
+		event.registerBlockEntityRenderer(AetheriaTileEntities.Bath.get(), AetherBathRenderer::new);
+		event.registerBlockEntityRenderer(AetheriaTileEntities.AetherInfuserEnt.get(), TileEntityAetherInfuserRenderer::new);
+		event.registerBlockEntityRenderer(AetheriaTileEntities.WispBlockEnt.get(), TileEntityWispBlockRenderer::new);
+		event.registerBlockEntityRenderer(AetheriaTileEntities.LensHolder.get(), LensHolderBlockEntityRenderer::new);
 	}
 	
 	private static final void registerBlockRenderLayers() {
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.bath, RenderType.cutoutMipped());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.smallBattery, RenderType.cutoutMipped());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.mediumBattery, RenderType.cutoutMipped());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.largeBattery, RenderType.cutoutMipped());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.giantBattery, RenderType.cutoutMipped());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.boiler, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.charger, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.smallFurnace, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.mediumFurnace, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.largeFurnace, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.infuser, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.pump, RenderType.cutoutMipped());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.relay, RenderType.cutout());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.repairer, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.unraveler, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.enhancedRelay, RenderType.cutout());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.infiteAetherBlock, RenderType.solid());
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.wispBlock, RenderType.solid()); // actually invisible
-		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.lensHolder, RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.bath.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.smallBattery.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.mediumBattery.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.largeBattery.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.giantBattery.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.boiler.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.charger.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.smallFurnace.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.mediumFurnace.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.largeFurnace.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.infuser.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.pump.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.relay.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.repairer.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.unraveler.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.enhancedRelay.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.infiteAetherBlock.get(), RenderType.solid());
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.wispBlock.get(), RenderType.solid()); // actually invisible
+		ItemBlockRenderTypes.setRenderLayer(AetheriaBlocks.lensHolder.get(), RenderType.solid());
 	}
 	
 	@SubscribeEvent
 	public static final void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(AetheriaEntityTypes.batteryCart, RenderAetherBatteryMinecart::new);
-		event.registerEntityRenderer(AetheriaEntityTypes.sentinelWisp, WispRenderer::new);
+		event.registerEntityRenderer(AetheriaEntityTypes.batteryCart.get(), RenderAetherBatteryMinecart::new);
+		event.registerEntityRenderer(AetheriaEntityTypes.sentinelWisp.get(), WispRenderer::new);
 	}
 	
 	@SubscribeEvent
-	public static void registerAllModels(ModelRegistryEvent event) {
+	public static void registerAllModels(ModelEvent.RegisterAdditional event) {
 		// Register extra models to load even if block and items don't reference them.
 		for (ResourceLocation loc : AetherCloakItem.AetherCloakModels.AllCapeModels) {
-			ForgeModelBakery.addSpecialModel(loc);
+			event.register(loc);
 		}
-	}
-	
-	@SubscribeEvent
-	public static void onModelBake(ModelBakeEvent event) {
-		// Replace or inject baked models into the bakery after baking happens
-	}
-	
-	@SubscribeEvent
-	public static void stitchEventPre(TextureStitchEvent.Pre event) {
-//		// Note: called multiple times for different texture atlases.
-//		// Using what Botania does
-//		if(event.getMap() != Minecraft.getInstance().getTextureMap()) {
-//			return;
-//		}
-//		
-//		event.addSprite(new ResourceLocation(
-//				NostrumAetheria.MODID, "models/armor/aether_cloak_decor"));
-//		event.addSprite(new ResourceLocation(
-//				NostrumAetheria.MODID, "models/armor/aether_cloak_inside"));
-//		event.addSprite(new ResourceLocation(
-//				NostrumAetheria.MODID, "models/armor/aether_cloak_outside"));
 	}
 
 }

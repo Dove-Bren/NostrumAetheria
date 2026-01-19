@@ -31,7 +31,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
@@ -65,31 +64,31 @@ public class AetherCloakItem extends AetherItem implements INostrumCurio, ILoreT
 		SHOW_WINGS(new UpgradeToggleFunc() {
 			@Override
 			public boolean isSet(ItemStack stack) {
-				return AetheriaCurios.aetherCloak.getDisplayWings(stack);
+				return AetheriaCurios.aetherCloak.get().getDisplayWings(stack);
 			}
 			@Override
 			public void toggle(ItemStack stack) {
-				AetheriaCurios.aetherCloak.setDisplayWings(stack, true);
+				AetheriaCurios.aetherCloak.get().setDisplayWings(stack, true);
 			}
 		}),
 		TRIMMED(new UpgradeToggleFunc() {
 			@Override
 			public boolean isSet(ItemStack stack) {
-				return AetheriaCurios.aetherCloak.getDisplayTrimmed(stack);
+				return AetheriaCurios.aetherCloak.get().getDisplayTrimmed(stack);
 			}
 			@Override
 			public void toggle(ItemStack stack) {
-				AetheriaCurios.aetherCloak.setDisplayTrimmed(stack, true);
+				AetheriaCurios.aetherCloak.get().setDisplayTrimmed(stack, true);
 			}
 		}),
 		SHOW_RUNES(new UpgradeToggleFunc() {
 			@Override
 			public boolean isSet(ItemStack stack) {
-				return AetheriaCurios.aetherCloak.getDisplayRunes(stack);
+				return AetheriaCurios.aetherCloak.get().getDisplayRunes(stack);
 			}
 			@Override
 			public void toggle(ItemStack stack) {
-				AetheriaCurios.aetherCloak.setDisplayRunes(stack, true);
+				AetheriaCurios.aetherCloak.get().setDisplayRunes(stack, true);
 			}
 		});
 		
@@ -108,31 +107,31 @@ public class AetherCloakItem extends AetherItem implements INostrumCurio, ILoreT
 		COLOR_RUNES(new UpgradeColorFunc() {
 			@Override
 			public boolean isSet(ItemStack stack, DyeColor color) {
-				return AetheriaCurios.aetherCloak.getRuneColor(stack) == color;
+				return AetheriaCurios.aetherCloak.get().getRuneColor(stack) == color;
 			}
 			@Override
 			public void set(ItemStack stack, DyeColor color) {
-				AetheriaCurios.aetherCloak.setRuneColor(stack, color);
+				AetheriaCurios.aetherCloak.get().setRuneColor(stack, color);
 			}
 		}),
 		COLOR_INSIDE(new UpgradeColorFunc() {
 			@Override
 			public boolean isSet(ItemStack stack, DyeColor color) {
-				return AetheriaCurios.aetherCloak.getInsideColor(stack) == color;
+				return AetheriaCurios.aetherCloak.get().getInsideColor(stack) == color;
 			}
 			@Override
 			public void set(ItemStack stack, DyeColor color) {
-				AetheriaCurios.aetherCloak.setInsideColor(stack, color);
+				AetheriaCurios.aetherCloak.get().setInsideColor(stack, color);
 			}
 		}),
 		COLOR_OUTSIDE(new UpgradeColorFunc() {
 			@Override
 			public boolean isSet(ItemStack stack, DyeColor color) {
-				return AetheriaCurios.aetherCloak.getOutsideColor(stack) == color;
+				return AetheriaCurios.aetherCloak.get().getOutsideColor(stack) == color;
 			}
 			@Override
 			public void set(ItemStack stack, DyeColor color) {
-				AetheriaCurios.aetherCloak.setOutsideColor(stack, color);
+				AetheriaCurios.aetherCloak.get().setOutsideColor(stack, color);
 			}
 		});
 		
@@ -260,34 +259,34 @@ public class AetherCloakItem extends AetherItem implements INostrumCurio, ILoreT
 		final boolean castUpgrade = isAetherCaster(stack);
 
 		if (castUpgrade) {
-			tooltip.add(new TranslatableComponent("item.aether_cloak.spender").withStyle(ChatFormatting.DARK_GREEN));
+			tooltip.add(Component.translatable("item.aether_cloak.spender").withStyle(ChatFormatting.DARK_GREEN));
 		}
 		if (displayTrimmed) {
-			tooltip.add(new TranslatableComponent("item.aether_cloak.trimmed").withStyle(ChatFormatting.DARK_GRAY));
+			tooltip.add(Component.translatable("item.aether_cloak.trimmed").withStyle(ChatFormatting.DARK_GRAY));
 		}
 		if (displayRunes) {
-			tooltip.add(new TranslatableComponent("item.aether_cloak.runed").withStyle(ChatFormatting.DARK_GRAY));
+			tooltip.add(Component.translatable("item.aether_cloak.runed").withStyle(ChatFormatting.DARK_GRAY));
 		}
 		if (displayWings) {
-			tooltip.add(new TranslatableComponent("item.aether_cloak.wings").withStyle(ChatFormatting.DARK_GRAY));
+			tooltip.add(Component.translatable("item.aether_cloak.wings").withStyle(ChatFormatting.DARK_GRAY));
 		}
 		if (colorOutside != COLOR_DEFAULT_OUTSIDE) {
 			String name = I18n.get(colorOutside.getName());
 			name = name.toLowerCase();
 			name = Character.toUpperCase(name.charAt(0)) + name.substring(1);
-			tooltip.add(new TranslatableComponent("item.aether_cloak.color.outside", name).withStyle(ChatFormatting.DARK_BLUE));
+			tooltip.add(Component.translatable("item.aether_cloak.color.outside", name).withStyle(ChatFormatting.DARK_BLUE));
 		}
 		if (colorInside != COLOR_DEFAULT_INSIDE) {
 			String name = I18n.get(colorInside.getName());
 			name = name.toLowerCase();
 			name = Character.toUpperCase(name.charAt(0)) + name.substring(1);
-			tooltip.add(new TranslatableComponent("item.aether_cloak.color.inside", name).withStyle(ChatFormatting.DARK_BLUE));
+			tooltip.add(Component.translatable("item.aether_cloak.color.inside", name).withStyle(ChatFormatting.DARK_BLUE));
 		}
 		if (colorRunes != COLOR_DEFAULT_RUNES) {
 			String name = I18n.get(colorRunes.getName());
 			name = name.toLowerCase();
 			name = Character.toUpperCase(name.charAt(0)) + name.substring(1);
-			tooltip.add(new TranslatableComponent("item.aether_cloak.color.runes", name).withStyle(ChatFormatting.DARK_BLUE));
+			tooltip.add(Component.translatable("item.aether_cloak.color.runes", name).withStyle(ChatFormatting.DARK_BLUE));
 		}
 	}
 	
@@ -687,12 +686,12 @@ public class AetherCloakItem extends AetherItem implements INostrumCurio, ILoreT
 
 	@OnlyIn(Dist.CLIENT)
 	public static class AetherCloakModels {
-		private static final ResourceLocation CapeModelTrimmedOutside = new ResourceLocation(NostrumAetheria.MODID, "entity/cloak_trimmed_outside");
-		private static final ResourceLocation CapeModelTrimmedInside = new ResourceLocation(NostrumAetheria.MODID, "entity/cloak_trimmed_inside");
-		private static final ResourceLocation CapeModelTrimmedDecor = new ResourceLocation(NostrumAetheria.MODID, "entity/cloak_trimmed_decor");
-		private static final ResourceLocation CapeModelFullOutside = new ResourceLocation(NostrumAetheria.MODID, "entity/cloak_medium_outside");
-		private static final ResourceLocation CapeModelFullInside = new ResourceLocation(NostrumAetheria.MODID, "entity/cloak_medium_inside");
-		private static final ResourceLocation CapeModelFullDecor = new ResourceLocation(NostrumAetheria.MODID, "entity/cloak_medium_decor");
+		private static final ResourceLocation CapeModelTrimmedOutside = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "entity/cloak_trimmed_outside");
+		private static final ResourceLocation CapeModelTrimmedInside = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "entity/cloak_trimmed_inside");
+		private static final ResourceLocation CapeModelTrimmedDecor = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "entity/cloak_trimmed_decor");
+		private static final ResourceLocation CapeModelFullOutside = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "entity/cloak_medium_outside");
+		private static final ResourceLocation CapeModelFullInside = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "entity/cloak_medium_inside");
+		private static final ResourceLocation CapeModelFullDecor = ResourceLocation.fromNamespaceAndPath(NostrumAetheria.MODID, "entity/cloak_medium_decor");
 		private static final RenderType CapeRenderTypeCutout = RenderType.cutoutMipped(); // block texture atlas and vertex format
 		private static final RenderType CapeRenderTypeTranslucent = RenderType.translucent(); // block texture atlas and vertex format
 		
